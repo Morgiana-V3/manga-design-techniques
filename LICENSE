@@ -1,0 +1,42 @@
+# 许可协议说明（代码与内容分项授权）
+
+本仓库由「代码与工具」和「图册内容与注释图文」两部分组成，分别采用以下许可协议。发布前请将下方的 `<Author / Copyright Holder>` 替换为你的署名或组织名。
+
+---
+
+## 1. 代码与工具（MIT License）
+
+适用范围：`index.html` 中的页面结构/样式/脚本、`tools/` 下的 Python 工具脚本。
+
+Copyright (c) 2026 <Author / Copyright Holder>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+## 2. 图册内容与教学解析（CC BY-NC-SA 4.0）
+
+适用范围：`无注释原图/`、`简体注释图/`、`制作用源图/`、`index.html` 中收录的案例编排与中文技法解说、`AGENTS.md` 与 `README.md`。
+
+除另有注明外，以上内容采用 **知识共享 署名-非商业性使用-相同方式共享 4.0 国际许可协议（CC BY-NC-SA 4.0）** 发布：
+https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans
+
+### 补充声明
+- 本图册中的示例画面由 AI 图像生成模型（NovelAI Diffusion V5）生成，部分公开记录的提示词包含画师风格标签；所有图像与提示词仅用于漫画分镜构图、镜头语言与叙事技法学习研究，**请勿用于商业用途或冒充特定画师作品**。
+- 案例中引用的漫画教材、作者访谈与学术论文链接，其原始著作权均归原作者与出版方所有。
