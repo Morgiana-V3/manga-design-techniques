@@ -1,4 +1,4 @@
-"""按手册目录中的标题、场景和可选的组合用法制作简体注释 PNG。
+"""按手册目录中的技法名和三类常用场景制作简体注释 PNG。
 
 需要 Python 3.9 或更高版本，以及 Pillow。Windows 优先沿用原版的思源宋体和微软雅黑。
 示例：python tools/annotate.py --root . open-border over-shoulder
@@ -84,7 +84,7 @@ def _method_lines(value, face, limit):
         yield line.rstrip()
 
 
-def _footer(width, case):
+def _footer(width, case, *, legacy_methods=False):
     name = case.get("term") or case.get("name")
     scenes = case.get("scenes") or case.get("lesson", {}).get("scene")
     if not isinstance(name, str) or not name.strip():
@@ -93,7 +93,7 @@ def _footer(width, case):
         isinstance(s, str) and s.strip() for s in scenes
     ):
         raise ValueError(f"「{name}」需要三条非空常用场景。")
-    methods = case.get("methods")
+    methods = case.get("methods") if legacy_methods else None
     if methods is not None and (not isinstance(methods, (list, tuple)) or not 2 <= len(methods) <= 3 or
                                 not all(isinstance(m, str) and m.strip() for m in methods)):
         raise ValueError(f"「{name}」的组合用法需要两至三条非空说明。")
@@ -170,8 +170,8 @@ def _footer(width, case):
     return footer
 
 
-def make(original_path, dest, case):
-    """保留整幅原图像素，在下方排入标题、三类场景及目录给出的组合用法。"""
+def make(original_path, dest, case, *, legacy_methods=False):
+    """保留整幅原图像素，在下方排入标题和三类常用场景。"""
     original_path, dest = Path(original_path), Path(dest)
     if original_path.resolve() == dest.resolve():
         raise ValueError("原图与注释图必须使用不同文件。")
@@ -180,7 +180,7 @@ def make(original_path, dest, case):
     with Image.open(original_path) as img:
         original = img.convert("RGBA")
         profile = img.info.get("icc_profile")
-    footer = _footer(original.width, case)
+    footer = _footer(original.width, case, legacy_methods=legacy_methods)
     page = Image.new("RGBA", (original.width, original.height + footer.height), "white")
     page.paste(original, (0, 0))
     page.paste(footer, (0, original.height))
@@ -225,6 +225,8 @@ def main():
                         help="可选：从指定 JSON 目录文件（如 catalog.json）读取条目，适用于新增案例导入 HTML 之前。")
     parser.add_argument("--update-size", action="store_true",
                         help="配合 --catalog 使用：生成注释图后自动回填 width/height/notedWidth/notedHeight。")
+    parser.add_argument("--legacy-methods", action="store_true",
+                        help="复刻旧版带组合用法的底注。默认只排技法名和三类常用场景。")
     parser.add_argument("ids", nargs="+", metavar="ID", help="一个或多个目录条目 ID。")
     args = parser.parse_args()
     root = args.root.resolve()
@@ -256,7 +258,7 @@ def main():
                 raise ValueError(f"「{key}」的图片路径超出项目目录。")
             if dest in originals:
                 raise ValueError(f"「{key}」的注释图目标指向目录中的原图。")
-            out = make(source, dest, case)
+            out = make(source, dest, case, legacy_methods=args.legacy_methods)
             with Image.open(source) as orig_img, Image.open(out) as noted_img:
                 if args.update_size:
                     case["width"], case["height"] = orig_img.size

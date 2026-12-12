@@ -11,11 +11,11 @@
 ### 核心文件说明
 - `index.html`：单文件离线交互式图册，内置 `script#catalog`（JSON 目录），按分类展示卡片、正负提示词、拼版镜头切换、放大与原图保存。
 - `无注释原图/`：完整画页原图。单镜头默认保存 NovelAI V5 返回的原始 PNG（含内嵌元数据）；拼版案例保存核准后的完整拼版。
-- `简体注释图/`：同编号、同名的 PNG。保持原图像素完全不变，仅在正下方拼接白底注释区（技法名、三类常用场景，及可选的组合用法/辨认与画法）。
+- `简体注释图/`：同编号、同名的 PNG。保留原图像素，在下方的白底注释区只列技法名和三类常用场景。构图、画法和案例对照留在网页折叠区。
 - `制作用源图/<案例id>/`：可重建多镜头拼版案例（如 `#60/#61/#67/#72`）的原生单镜回图，供 `tools/validate.py` 核对 SHA-256、提示词与逐像素重建。
 - `tools/`：维护工具链：
   - `tools/catalog.py`：在 `index.html` 与临时 JSON 之间导出/导入目录。
-  - `tools/annotate.py`：依据 HTML 或外部 JSON 目录生成 `简体注释图/`（支持 `--catalog` 与 `--update-size`）。
+  - `tools/annotate.py`：依据 HTML 或外部 JSON 目录生成 `简体注释图/`（支持 `--catalog` 与 `--update-size`）。复刻历史版带组合用法的底注时可加 `--legacy-methods`。
   - `tools/validate.py`：离线全量校验工具。
   - `tools/build_readme.py`：依据 `index.html` 自动重建 `README.md` 中的全部注释图鉴。
 
@@ -135,14 +135,14 @@ lowres, blurry, worst quality, very displeasing, jpeg artifacts, unfinished, ske
 | `term` | 是 | 简体中文技法名（可带括号副标题，如 `电波气泡` 或 `主格（大格揭示）`） |
 | `group` | 是 | 所属分类名（须与现有分类一致或已在 HTML 中注册图标） |
 | `aliases` | 是 | 非空字符串数组，用于网页搜索（别名、英文/日语原词等） |
-| `scenes` | 是 | **严格 3 项**非空字符串，描述可迁移的常用叙事场景 |
+| `scenes` | 是 | **严格 3 项**非空字符串，描述可迁移的叙事情境，如「受惊后开口」「强忍眼泪作答」。不写排版和绘制步骤 |
 | `src` | 是 | 无注释原图相对路径（`无注释原图/<两位编号> <技法名>.png`） |
 | `notedSrc` | 是 | 简体注释图相对路径（`简体注释图/<两位编号> <技法名>.png`，须与 `src` 同名且为 `.png`） |
 | `width` / `height` | 是 | 无注释原图实际宽高（像素整数） |
 | `notedWidth` / `notedHeight` | 是 | 简体注释图实际宽高（像素整数） |
 | `prompts` | 是 | 非空镜头数组；每项必填 `key`（页内唯一）、`label`、`positive`、`negative`；模式 A 另须提供 `seed`、`sourceModel`，拼版另须提供 `sourceFile`、`sourceSha256`、`layout` |
 | `originalTerm` / `originLabel` | 否 | 文献/外语原词及其出处标签（如 `日语原词`、`英语原词`、`研究原词`） |
-| `methods` | 否 | 2～3 条可照着画的简体中文画法或组合用法说明（渲染在底注与网页折叠区） |
+| `methods` | 否 | 2～3 条可照着画的简体中文画法或组合用法说明（展示于网页折叠区） |
 | `sources` | 否 | 参考出处数组，每项含 `title`、`url`（`http://` 或 `https://`）、`claim`（该出处支持的具体判断） |
 
 ### 单镜头新增模板
