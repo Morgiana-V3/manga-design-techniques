@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>漫画格叙事连续性</title>
+<style>
+:root{--ink:#272720;--paper:#f5f3ed;--soft:#f6f3eb;--white:#fffefa;--rule:#d6d1c5;--dim:#696355;--accent:#a63722;--gold:#ffe293;--sans:"Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif;--serif:"Noto Serif SC","Songti SC","SimSun",serif;--mast:67px;--gutter:clamp(22px,3.8vw,64px)}
+*,*:before,*:after{box-sizing:border-box}
+body,h1,h2,h3,p,ol,ul,figure,blockquote,dialog{margin:0}
+html{background:var(--paper);color:var(--ink);scroll-padding-top:var(--mast);scrollbar-gutter:stable}
+body{font:16px/1.85 var(--sans);text-autospace:normal}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em;text-decoration-color:#a0947d}
+a:hover{color:#983820;text-decoration-color:currentColor}
+button,select{font:inherit;color:inherit;background:none;cursor:pointer;border:0;padding:0}
+button,a{-webkit-tap-highlight-color:transparent}
+button:hover{color:#923821}
+:focus-visible{outline:3px solid #b86827;outline-offset:3px}
+::selection{color:#272720;background:#ffe293}
+.skip{position:fixed;left:8px;top:-80px;padding:6px;background:var(--gold);z-index:30}
+.skip:focus{top:5px}
+.mast{position:sticky;z-index:3;top:0;background:#fffdf6;border-bottom:2px solid var(--ink)}
+.top,.book{width:min(100%,1248px);padding-inline:var(--gutter);margin:0 auto}
+.top,.brand,.actions,.back,.print,.bar,.modes,.enlarge,dialog header,.restore{display:flex;align-items:center}
+.top{height:calc(var(--mast) - 2px);justify-content:space-between;gap:20px}
+.brand{gap:10px;text-decoration:none}
+.brand:hover{color:inherit}
+.brand svg{width:38px;height:38px}
+h1{font-size:22px;line-height:1.18;font-weight:850;letter-spacing:-.03em}
+.actions{gap:23px;font-size:14px;font-weight:550;white-space:nowrap}
+.actions a{text-decoration:none}
+.back,.print,.enlarge,.restore{gap:7px}
+.print{border:1px solid #c2bdaf;background:#fff;border-radius:5px;padding:4px 12px}
+.progress{position:absolute;bottom:-2px;left:0;background:#b03d25;width:0;height:2px}
+.book{display:grid;grid-template-columns:minmax(226px,258px) minmax(0,1fr);gap:clamp(24px,4.4vw,68px);align-items:start}
+aside{position:sticky;top:calc(var(--mast) + 28px);max-height:calc(100vh - var(--mast) - 48px);overflow:auto;padding:1px}
+.eyebrow{display:flex;justify-content:space-between;margin:0 8px 12px;padding-bottom:11px;border-bottom:1px solid #c5c0b2;font-size:13px;letter-spacing:.06em;color:var(--dim);font-weight:650}
+nav a{display:flex;align-items:flex-start;padding:12px 8px;gap:10px;font-size:14px;line-height:1.55;font-weight:500;text-decoration:none;border-radius:4px}
+nav a+ a{margin-top:2px}
+nav a:hover{background:#ebe6d8;color:var(--ink)}
+nav a[aria-current]{background:#ffe8a8;font-weight:750;color:#201d17}
+em{font:700 14px/1.55 Consolas,"Liberation Mono",monospace;font-style:normal;color:#827a69}
+nav em{min-width:22px;line-height:1.62}
+nav [aria-current] em{color:#71311d}
+nav a:last-child{margin-top:11px;border-top:1px solid #d8d0c1;border-radius:0;padding-top:15px}
+main{min-width:0;max-width:832px;padding:0 0 55px}
+section{padding:25px 0 42px;position:relative}
+section+section{border-top:2px solid var(--ink);padding-top:38px}
+h2{font:850 clamp(26px,2.45vw,33px)/1.32 var(--serif);letter-spacing:.015em;display:flex;align-items:baseline;gap:.46em;margin:0 0 20px}
+h2 em{font:700 .89em/1 Consolas,"Liberation Mono",monospace;letter-spacing:-.04em;color:var(--accent)}
+h3{font-size:1.21em;letter-spacing:.015em;line-height:1.55;font-weight:760;margin:28px 0 12px}
+h3:before{display:inline-block;vertical-align:-.1em;content:"";height:1em;width:4px;margin-right:10px;background:var(--accent)}
+p,ol,ul,blockquote,figure,.matrix{margin:0 0 17px}
+.text{font-size:clamp(16px,1.3vw,17px);line-height:1.93;letter-spacing:.012em;overflow-wrap:anywhere}
+.text>p:first-of-type:not(.credits){font-size:1.075em;line-height:1.88}
+strong{font-weight:750}
+.text ol,.text ul{padding-inline-start:1.65em}
+.text li::marker{font-weight:750;color:var(--accent)}
+li+li{margin-top:8px}
+blockquote{border-left:4px solid #dfa73c;background:#fff6d9;padding:13px 19px 14px;margin:22px 0}
+blockquote p:last-child,.text>:last-child{margin-bottom:0}
+.credits{font-size:13.5px;line-height:2.02;color:var(--dim);border-top:1px solid var(--rule);padding:13px 0 0;margin-top:25px}
+.credits a{display:inline-block;color:#494334}
+.credits .ref:after{content:"↗";font:12px Arial;vertical-align:super;margin-left:2px}
+.matrix{width:100%;line-height:1.7;font-size:.95em;border-top:1.5px solid #726c5f;border-bottom:1px solid #ada592}
+table{border-collapse:collapse;text-align:left;width:100%;table-layout:fixed}
+td,th{vertical-align:top;padding:11px 13px}
+th{background:#eae5d8;font-weight:720}
+td{background:#fffefa;border-top:1px solid #e2ddce}
+td:first-child,th:first-child{font-weight:680;width:26%}
+td:nth-child(2),th:nth-child(2){width:34%}
+figure{margin:0 0 19px}
+.view{display:block;cursor:zoom-in;text-decoration:none;width:min(100%,var(--limit,100%));background:white;margin:0 auto}
+.sheet{position:relative;display:block;overflow:hidden;aspect-ratio:var(--ratio)}
+.sheet img{display:block;width:100%;height:auto;position:absolute;inset:0 auto auto 0;transform-origin:top left}
+figure.focus-x .view{--limit:520px}
+figure.focus-y .view{--limit:100%}
+.bar{justify-content:space-between;gap:6px;padding-top:9px;font-size:13px;line-height:1.6;letter-spacing:0}
+.modes{border:1px solid #c8c2b5;border-radius:5px;background:#fffefa;padding:2px;gap:1px}
+.modes:empty{border:none;background:none}
+.bar button{border-radius:3px;padding:4px 11px;font-weight:550}
+.modes button[aria-pressed=true]{background:var(--ink);color:white}
+.enlarge{color:var(--dim)}
+.enlarge:hover{background:#e8e3d7;color:var(--ink)}
+.mobile,.running,.folio{display:none}
+dialog{position:fixed;inset:0;height:100%;height:100dvh;width:100vw;max-height:none;max-width:none;border:0;padding:0;color:white;background:#181814}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:#181814}
+dialog header{padding:10px 22px;gap:18px;font-size:14px;background:#292923;min-height:58px}
+dialog header strong{margin-right:auto;line-height:1.4}
+dialog button{flex-shrink:0;color:white;padding:4px 10px}
+dialog button:hover{color:var(--gold)}
+.close{font:27px/1.2 Arial}
+.dialog-modes{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:8px;font-size:13px;line-height:1.4}
+.dialog-modes:empty{display:none}
+.dialog-modes button{border-radius:3px;padding:6px 10px}
+.dialog-modes button[aria-pressed=true]{background:#ffe293;color:var(--ink)}
+.zoom{overflow:auto;display:flex;flex:1;overscroll-behavior:contain;padding:10px;cursor:zoom-in}
+.zoom img{margin:auto;display:block;max-width:100%;max-height:100%;flex-shrink:0;object-fit:contain}
+.zoom.actual{cursor:zoom-out}
+.zoom.actual img{max-width:none;max-height:none}
+html:has(dialog[open]){overflow:hidden}
+@media screen and (max-width:1070px){
+.book{grid-template-columns:214px minmax(0,1fr);gap:29px}
+nav a{font-size:13px;gap:5px;padding-inline:6px}
+nav em{font-size:13px}
+}
+@media screen and (max-width:920px){
+:root{--mast:105px}
+.book{display:block;max-width:830px}
+.top{height:59px}
+aside{display:none}
+.mobile{display:flex;align-items:center;gap:15px;padding:0 var(--gutter) 6px;height:44px;font-size:14px;font-weight:630}
+.mobile select{min-width:0;max-width:100%;width:100%;display:block;padding:5px 8px;background:#f3efe4;border:1px solid #d7d0bb;border-radius:3px}
+.mobile span{white-space:nowrap;font-size:13px;color:var(--dim)}
+main{margin:0 auto}
+section+section{padding-top:24px}
+}
+@media screen and (max-width:650px){
+:root{--gutter:17px;--mast:99px}
+html{scrollbar-gutter:auto}
+.top{height:53px;gap:5px}
+h1{font-size:18px}
+.brand svg{width:28px;height:28px}
+.brand{gap:6px}
+.actions{gap:12px;font-size:12px}
+.actions a:first-child{gap:2px}
+.actions .print,.actions svg,.actions .hide{display:none}
+.mobile{gap:9px;font-size:13px}
+section{padding:21px 0 28px}
+h2{font-size:23px;margin:0 0 16px;gap:.32em}
+h3{font-size:18px;margin-top:23px}
+.text,.text>p:first-of-type:not(.credits){font-size:16px;line-height:1.86;letter-spacing:0}
+blockquote{padding:11px 13px;margin-block:19px}
+.long{display:none}
+.bar button{padding:5px 11px}
+.bar .enlarge{padding-inline:7px}
+.credits{font-size:13px}
+.credits a{display:inline}
+.matrix{font-size:14px;line-height:1.65}
+th,td{padding:9px 6px}
+td+td,th+th{border-left:1px solid #ece6db}
+dialog header{padding:10px;gap:8px;font-size:13px}
+dialog button{padding:4px}
+}
+@media screen and (max-width:365px){
+:root{--gutter:12px}
+h1{font-size:16px}
+.brand svg{width:24px;height:24px}
+.actions{gap:8px}
+h2{font-size:21px}
+.text{font-size:15px}
+.matrix{font-size:13px}
+}
+/* 画面先行的试读只在格间叙事专题中启用。 */
+[hidden],.test-text,.reveal{display:none!important}
+.pair .view{--limit:min(100%,calc(650px * var(--ratio)))}
+.pair figure.focus-x .view{--limit:min(100%,calc(720px * var(--ratio) / 2))}
+.pair figure{scroll-margin-top:10px}
+.to-topic,.trial{padding:4px 11px;font-weight:650;background:#ffe7a9;border-radius:4px;border:1px solid #cba864}
+.trial[aria-pressed=true]{background:var(--ink);color:#fff}
+.more:empty{display:none}
+.more{border-top:1px solid var(--rule);margin:15px 7px 0;padding-top:9px;display:flex;gap:20px;flex-wrap:wrap;color:var(--dim);font-size:13px}
+.manual nav a{padding-block:7px}
+nav .divider{display:block;border-top:1px solid var(--rule);margin:10px 6px 6px;padding-top:11px;color:var(--dim);font-size:13px;letter-spacing:.06em}
+nav a:last-child{padding-inline:8px}
+@media screen{
+.trial-on .pair h2 .regular,.trial-on .modes .long,.trial-on .pair:not(.reading) .text>:not(figure){display:none}
+.trial-on .pair h2 .test-text{display:block!important}
+.test-text small{display:block;font:570 .61em/1.65 var(--sans);color:#52493b;margin-top:.4em}
+.trial-on .pair .bar .reveal{display:inline-flex!important;color:#432e16;align-items:center;font-weight:650;background:#ffe4a4;border-radius:4px;padding:5px 12px;margin-left:auto}
+.trial-on .pair .bar{gap:14px}
+.trial-on .pair .view{--limit:min(100%,calc(max(495px,100svh - 292px) * var(--ratio)))}
+.trial-on .pair figure.focus-x .view{--limit:min(100%,calc(max(470px,100svh - 292px) * var(--ratio) / 2))}
+.trial-on .pair:not(.reading){padding-bottom:22px}
+.trial-on .pair:not(.reading) figure{margin-bottom:0}
+.trial-on .pair .text>p:first-of-type:not(.credits){margin-top:14px}
+}
+@media screen and (max-width:1070px){
+.actions{gap:14px}.topic .top{gap:9px}
+}
+@media screen and (max-width:740px){
+.actions{gap:12px}.actions .hide{display:none}
+}
+@media screen and (max-width:650px){
+.topic h1{font-size:17px}.topic .brand{gap:4px}
+.topic .actions{gap:10px}.trial,.to-topic{padding:4px 7px}
+.trial-on .pair .bar{gap:5px}
+.trial-on .modes button{padding:5px 10px}
+.trial-on .pair .bar .reveal{padding:5px 9px}
+.test-text small{font-size:15px}
+}
+@media screen and (max-width:415px){
+.topic .brand svg{display:none}
+.topic .actions{gap:8px}
+.topic h1{font-size:16px}
+}
+@media screen and (max-width:360px){
+.topic h1{font-size:15px}
+.topic .actions{gap:6px;font-size:11px}
+.trial,.to-topic{padding:4px}
+}
+
+@media screen and (min-width:921px) {
+  .pair .view{--limit:min(100%,calc(clamp(442px,100svh - 254px,682px) * var(--ratio)))}
+  .pair figure.focus-x .view{--limit:min(100%,calc(clamp(476px,100svh - 238px,800px) * var(--ratio) / 2))}
+  .trial-on .pair figure.focus-x .view{--limit:min(100%,calc(max(446px,100svh - 292px) * var(--ratio) / 2))}
+}
+@media screen and (max-width:650px) {
+  .trial-on .pair figure.focus-x .view{--limit:min(100%,calc(max(404px,100svh - 315px) * var(--ratio) / 2))}
+  .trial-on .pair .bar button{min-height:36px}
+}
+
+.lesson>p:first-of-type{font-size:1.075em;line-height:1.88}.lesson>:last-child{margin-bottom:0}
+@media screen and (max-width:650px){.lesson>p:first-of-type{font-size:16px;line-height:1.86}}
+@page{size:A4;margin:0}
+@media print{
+:root{--paper:white;--white:white;--ink:#1f201a}
+*{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+html,body{width:210mm;background:white;scroll-padding:0;scrollbar-gutter:auto}
+.mast,aside,.skip,dialog,.bar{display:none!important}
+.book,main{display:block;width:100%;max-width:none;margin:0;padding:0}
+section,section+section{display:flex;flex-direction:column;position:relative;width:210mm;height:296.5mm;padding:12mm 16mm 11mm;break-before:page;border:none;break-inside:avoid}
+section:first-child{break-before:auto}
+.running,.folio{display:flex;align-items:center;justify-content:space-between;font:500 9pt/1.5 var(--sans);letter-spacing:.04em;color:#6a6354}
+.running{border-bottom:1.5pt solid #302c22;padding-bottom:2.2mm}
+.running strong{color:#2b2a23;font-weight:760;letter-spacing:.11em}
+.folio{margin-top:auto;padding-top:1.6mm;border-top:.65pt solid #a39c8c}
+.folio b{font:700 11pt/1.1 Consolas,monospace;color:var(--accent)}
+h2{font-size:21pt;letter-spacing:.01em;margin:4mm 0 4.5mm;line-height:1.3}
+.text{font-size:11pt;line-height:1.67;letter-spacing:.003em}
+.text>p:first-of-type:not(.credits){font-size:11.6pt;line-height:1.68}
+p,ol,ul,.matrix{margin:0 0 3.1mm}
+h3{font-size:13.2pt;margin:4.4mm 0 2.1mm}
+li+li{margin-top:1.5mm}
+blockquote{padding:2.4mm 3.8mm;margin:3.6mm 0;border-left-width:1mm}
+.matrix{font-size:10.3pt;line-height:1.55}
+td,th{padding:2mm 2.6mm}
+.credits{font-size:8.6pt;line-height:1.7;margin-top:3.5mm;padding:2mm 0 2mm;color:#655f54}
+.credits a,.credits span{color:inherit;text-decoration:none}
+.credits .ref{border-bottom:1px dotted #a29d8f}
+.credits .ref:after{content:none}
+figure{margin:0 0 3.6mm}
+figure .view,figure .sheet{width:100%!important;max-width:none!important;aspect-ratio:auto!important;position:static;display:block}
+figure .sheet img{display:block;position:static;width:auto!important;height:auto!important;margin:auto;max-width:100%;max-height:82mm;transform:none!important;object-fit:contain}
+.lesson>p:first-of-type{font-size:11.6pt;line-height:1.68}
+.pair .sheet img{max-height:99mm}
+#turn-back .sheet img{max-height:104mm}
+.pair .text{line-height:1.63}
+.pair figure{margin-bottom:3.1mm}
+}
+</style>
+</head>
+<body id="notes" class="topic">
+<a href="#book" class="skip">跳到正文</a>
+<header class="mast">
+  <div class="top">
+    <a class="brand" href="#notes" aria-label="手册开头">
+      <svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="#272720" stroke-width="2.2">
+        <path fill="#ffe293" d="M2 2h14v15H2z"/><path fill="white" d="M20 2h18v15H20zM2 21h36v17H2z"/>
+        <path d="M8 34l13-8 3 3 8-5" stroke-linejoin="bevel"/>
+      </svg>
+      <h1>漫画格叙事连续性</h1>
+    </a>
+    <div class="actions">
+      <button type="button" class="trial" aria-pressed="false" hidden>先试读</button><a href="index.html">手册</a><a href="README.md#action-outcome" class="hide">Markdown</a>
+      <button type="button" class="print"><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 6V2h10v4M5 14H2V6h16v8h-3M5 11h10v7H5zM14 8.5h2"/></svg>打印</button>
+    </div>
+  </div>
+  <label class="mobile"><span>目录</span><select aria-label="选择章节"><option value="action-outcome">01　省略动作，怎样让结果读得准</option><option value="shared-space">02　什么时候要把两个人画进同一格</option><option value="turn-back">03　分清角色掉头和镜头换边</option><option value="time-trace">04　用物件的变化交代时间</option><option value="character-knowledge">05　读者看见了，角色何时才知道</option><option value="reaction-first">06　先画反应，怎样让读者等到答案</option><option value="sound-overlap">07　换了场景，让同一声接过去</option></select></label>
+  <div class="progress" aria-hidden="true"></div>
+</header>
+<div class="book">
+  <aside>
+    <div class="eyebrow">格间叙事与转场</div>
+    <nav aria-label="手册目录"><a href="#action-outcome"><em>01</em><span>省略动作，怎样让结果读得准</span></a>
+<a href="#shared-space"><em>02</em><span>什么时候要把两个人画进同一格</span></a>
+<a href="#turn-back"><em>03</em><span>分清角色掉头和镜头换边</span></a>
+<a href="#time-trace"><em>04</em><span>用物件的变化交代时间</span></a>
+<a href="#character-knowledge"><em>05</em><span>读者看见了，角色何时才知道</span></a>
+<a href="#reaction-first"><em>06</em><span>先画反应，怎样让读者等到答案</span></a>
+<a href="#sound-overlap"><em>07</em><span>换了场景，让同一声接过去</span></a></nav>
+    <div class="more"><a href="../index.html#action-outcome">配套图册</a><a href="README.md#action-outcome">手册原文</a></div>
+  </aside>
+  <main id="book"><section id="action-outcome" aria-labelledby="t-action-outcome" class="pair" data-story="最后一投" data-question="这一球进了吗？"><div class="running"><strong>漫画格叙事连续性</strong><span>分镜与画格设计</span></div><h2 id="t-action-outcome"><em>01</em><span class="regular">省略动作，怎样让结果读得准</span></h2><div class="text"><figure data-axis="x" data-count="2" style="--ratio:1800/1387"><a class="view" href="../%E6%97%A0%E6%B3%A8%E9%87%8A%E5%8E%9F%E5%9B%BE/96%20%E5%8A%A8%E4%BD%9C%E7%9C%81%E7%95%A5%E4%B8%8E%E7%BB%93%E6%9E%9C%E7%A1%AE%E8%AE%A4.png" aria-label="放大对比图" title="放大对比图"><span class="sheet"><img src="../%E6%97%A0%E6%B3%A8%E9%87%8A%E5%8E%9F%E5%9B%BE/96%20%E5%8A%A8%E4%BD%9C%E7%9C%81%E7%95%A5%E4%B8%8E%E7%BB%93%E6%9E%9C%E7%A1%AE%E8%AE%A4.png" width="1800" height="1387" alt="先读每排右格。两版都从球员的目光切到飞球，最后球落回地板。中间的宽格里，A 的球还在篮圈外，B 的球已经进入篮网。"></span></a><div class="bar"><div class="modes" role="group" aria-label="切换图版"><button type="button" data-part="0" aria-pressed="true" title="对照"><span>对照</span><span class="long"></span></button><button type="button" data-part="1" aria-pressed="false" title="A 飞向篮圈"><span>A</span><span class="long"> 飞向篮圈</span></button><button type="button" data-part="2" aria-pressed="false" title="B 穿过篮网"><span>B</span><span class="long"> 穿过篮网</span></button></div><button type="button" class="enlarge"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6"/></svg> 放大</button></div></figure><p><strong>只听到一声“咚”，你敢记分吗？</strong> A 里球向篮圈飞去，下一次出现已经在地板上。投进以后会落地，碰框弹出也会落地。读者可能猜中，画面却没给他排除另一种结果的理由。</p>
+<p>B 让球撑开篮网。出手时的指尖、球有没有擦过篮圈，都可以跳过。<strong>当故事只问得分与否，保留能分出投中与投失的画面就够了。</strong></p>
+<h3>先画两种结局，再决定省哪一格</h3>
+<ol>
+<li><strong>写出相反的结果。</strong> 在草图下分别写“进了”和“没进”。如果两行都能配上同一组画面，就再往前找，两条球路最早在哪里分开？</li>
+<li><strong>把一格留给结果。</strong> 飞行少画一次，换成球入网，或让记分牌上的数字跳动。</li>
+<li><strong>沿用同一个结尾试读。</strong> 仍以落地声收尾，看看前面的图是否已经把结果讲清。这样还能留一格给球馆里的安静。</li>
+</ol>
+<blockquote>
+<p><strong>避免把接触当成成功。</strong> 指尖碰到球也会漏接。反过来，若下一页才要公布赛果，A 的不确定正好能留住悬念。</p>
+</blockquote>
+<p><strong>换个场景</strong>　末班电车关门。手贴着车窗，人在车里、车外都说得通。拉开一点，露出脚下的车厢地板或站台黄线，赶没赶上就清楚了。</p>
+<p class="credits">图例 <a href="../index.html#action-outcome">96 动作省略与结果确认</a> · <a href="../index.html#action-match">23 动作匹配</a> · <a href="../index.html#onomatopoeic-substitution">71 拟声词替代动作</a><br />
+参考 <a href="https://www.cambridge.org/core/journals/language-and-cognition/article/picture-perfect-peaks-comprehension-of-inferential-techniques-in-visual-narratives/F2D94718451DACCDE2F5C076F8996372" target="_blank" rel="noopener noreferrer" class="ref">省略事件的阅读实验</a> · <a href="https://www.jump-mangasho.com/interview/furudate-sensei-vol5/" target="_blank" rel="noopener noreferrer" class="ref">古舘春一谈排球分镜</a></p>
+</div><div class="folio"><span>省略动作，怎样让结果读得准</span><b>01</b></div></section>
+<section id="shared-space" aria-labelledby="t-shared-space" class="pair" data-story="面对面" data-question="她为什么说「我倒是想」？"><div class="running"><strong>漫画格叙事连续性</strong><span>分镜与画格设计</span></div><h2 id="t-shared-space"><em>02</em><span class="regular">什么时候要把两个人画进同一格</span></h2><div class="text"><figure data-axis="x" data-count="2" style="--ratio:1800/1068"><a class="view" href="../%E6%97%A0%E6%B3%A8%E9%87%8A%E5%8E%9F%E5%9B%BE/97%20%E5%90%8C%E6%A1%86%E4%BA%A4%E4%BB%A3%E7%A9%BA%E9%97%B4%E5%85%B3%E7%B3%BB.png" aria-label="放大对比图" title="放大对比图"><span class="sheet"><img src="../%E6%97%A0%E6%B3%A8%E9%87%8A%E5%8E%9F%E5%9B%BE/97%20%E5%90%8C%E6%A1%86%E4%BA%A4%E4%BB%A3%E7%A9%BA%E9%97%B4%E5%85%B3%E7%B3%BB.png" width="1800" height="1068" alt="上排从右往左读。男生请女生看着自己说话，女生说“我倒是想……”。A 的下格是花心，B 的下格能看到整朵花恰好隔在两人眼睛之间。"></span></a><div class="bar"><div class="modes" role="group" aria-label="切换图版"><button type="button" data-part="0" aria-pressed="true" title="对照"><span>对照</span><span class="long"></span></button><button type="button" data-part="1" aria-pressed="false" title="A 单看花朵"><span>A</span><span class="long"> 单看花朵</span></button><button type="button" data-part="2" aria-pressed="false" title="B 同框看位置"><span>B</span><span class="long"> 同框看位置</span></button></div><button type="button" class="enlarge"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6"/></svg> 放大</button></div></figure><p><strong>“我倒是想……”是在躲闪吗？</strong> 两张相对的侧脸已经够读懂这句回话。接一朵花，读者可能猜它碍事，也可能把它当成尴尬时的一段沉默。</p>
+<p>看 B，顺着男生的眼睛向左划一条线，正好穿过花心，才到女生的眼睛。<strong>一格里同时看得见两个人和障碍物，读者就能自己判断动作为什么做不到。</strong> 这也是笑点成立的地方。</p>
+<h3>先问距离或高低会改变什么</h3>
+<ol>
+<li><strong>找出和位置有关的动词。</strong> 说话隔几张桌子也行，对视要能看见，递杯子还得够得着。决定这一幕成败的条件各不相同。</li>
+<li><strong>选能看出这个条件的方向。</strong> 看高度用侧面，看拐角两端谁先到可用俯视。框到双方和关键物体为止，未必需要画完整个房间。</li>
+<li><strong>决定何时同框。</strong> 先露距离，让人担心会撞上。等回答后再揭开遮挡，能留住笑点。</li>
+</ol>
+<blockquote>
+<p><strong>避免逢相遇就先拉远。</strong> 只想让人听清一问一答，朝向明确的单人镜头往往够用。这一幕若先露出花，读者也会更早猜到回答。</p>
+</blockquote>
+<p><strong>换个场景</strong>　两个孩子隔栏递纸飞机。把两只手和栏杆顶同时放进一格，留出一指宽的空隙。读者会等伸手的孩子再踮一下脚。</p>
+<p class="credits">图例 <a href="../index.html#shared-space">97 同框交代空间关系</a> · <a href="../index.html#establish-space">13 建立镜头</a> · <a href="../index.html#deep-staging">56 纵深调度</a><br />
+参考 <a href="https://www.visuallanguagelab.com/P/NC_Conjunction.pdf" target="_blank" rel="noopener noreferrer" class="ref">Cohn 论分格与共同空间</a> · <a href="https://medibangpaint.com/use/2021/09/mangatutorialforbeginners06/" target="_blank" rel="noopener noreferrer" class="ref">MediBang 的构图讲座</a></p>
+</div><div class="folio"><span>什么时候要把两个人画进同一格</span><b>02</b></div></section>
+<section id="turn-back" aria-labelledby="t-turn-back" class="pair" data-story="海边的呼唤" data-question="小白是掉了头，还是镜头换到了另一边？"><div class="running"><strong>漫画格叙事连续性</strong><span>分镜与画格设计</span></div><h2 id="t-turn-back"><em>03</em><span class="regular">分清角色掉头和镜头换边</span></h2><div class="text"><figure data-axis="x" data-count="2" style="--ratio:1800/1424"><a class="view" href="../%E6%97%A0%E6%B3%A8%E9%87%8A%E5%8E%9F%E5%9B%BE/98%20%E8%BF%90%E5%8A%A8%E6%8D%A2%E5%90%91%E4%B8%8E%E6%8A%98%E8%BF%94.png" aria-label="放大对比图" title="放大对比图"><span class="sheet"><img src="../%E6%97%A0%E6%B3%A8%E9%87%8A%E5%8E%9F%E5%9B%BE/98%20%E8%BF%90%E5%8A%A8%E6%8D%A2%E5%90%91%E4%B8%8E%E6%8A%98%E8%BF%94.png" width="1800" height="1424" alt="一只系黑领巾的白狗先向左跑，右边传来“小白！”，最后向右跑。A 的中格仍朝左，B 的中格先回头看向右边。"></span></a><div class="bar"><div class="modes" role="group" aria-label="切换图版"><button type="button" data-part="0" aria-pressed="true" title="对照"><span>对照</span><span class="long"></span></button><button type="button" data-part="1" aria-pressed="false" title="A 直行后切换"><span>A</span><span class="long"> 直行后切换</span></button><button type="button" data-part="2" aria-pressed="false" title="B 回头再跑"><span>B</span><span class="long"> 回头再跑</span></button></div><button type="button" class="enlarge"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6"/></svg> 放大</button></div></figure><p><strong>小白真的跑回去了吗？</strong> A 里从右边传来一声呼喊，白狗下一格就朝右跑。读者有理由猜它在折返。可要是人绕到路的另一侧去看，一条直跑的狗在纸上也会变成反方向。</p>
+<p>B 把中间一格留给回头。<strong>身体还带着往左的冲势，鼻尖已经转向右边。</strong> 眼睛先找到声音，脚步随后跟上。最后的奔跑才把“听见了”变成“跑回去了”。</p>
+<h3>把看的方向和走的方向分开画</h3>
+<ol>
+<li><strong>画两根箭头。</strong> 长的跟着身体去向，短的跟着目光。往前跑着回望，只换短箭头就能成立。</li>
+<li><strong>挑一个读得出的转折。</strong> 想画急停，可以让鞋底抵地、上身仍往前倾。想画犹豫，就让人只转头，脚尖仍朝出口。</li>
+<li><strong>查清谁换了方向。</strong> 若人物始终朝车站跑，换到马路对面取景时，把站口和跑动的人一起带回来。</li>
+</ol>
+<blockquote>
+<p><strong>回头时别把肩、脚也一起扳过去。</strong> 头和身体短暂错开，才看得出动作还没完成。若折返只是赶路，呼喊已足够提示动机，A 的省略也可以用。</p>
+</blockquote>
+<p><strong>换个场景</strong>　骑车人听见有人叫他。回头后路口还在前方，是边骑边看。前轮拐回来，下一格又经过刚才的报亭，才是掉头。</p>
+<p class="credits">图例 <a href="../index.html#turn-back">98 运动换向与折返</a> · <a href="../index.html#screen-direction">24 运动方向连续</a> · <a href="../index.html#axis-change">22 越轴与重新定位</a><br />
+参考 <a href="https://makingcomics.com/2014/02/08/anatomy-storyboard-part-2-continuity/" target="_blank" rel="noopener noreferrer" class="ref">MakingComics 的连续性示范</a> · <a href="https://tatelab.sorajima.jp/textbook/OJW33d9m" target="_blank" rel="noopener noreferrer" class="ref">SORAJIMA 的运动轴线课</a></p>
+</div><div class="folio"><span>分清角色掉头和镜头换边</span><b>03</b></div></section>
+<section id="time-trace" aria-labelledby="t-time-trace" class="pair" data-story="快到了" data-question="她才看了一眼门口，还是已经等了一阵？"><div class="running"><strong>漫画格叙事连续性</strong><span>分镜与画格设计</span></div><h2 id="t-time-trace"><em>04</em><span class="regular">用物件的变化交代时间</span></h2><div class="text"><figure data-axis="x" data-count="2" style="--ratio:1800/1446"><a class="view" href="../%E6%97%A0%E6%B3%A8%E9%87%8A%E5%8E%9F%E5%9B%BE/99%20%E7%94%A8%E7%8A%B6%E6%80%81%E5%8F%98%E5%8C%96%E4%BA%A4%E4%BB%A3%E6%97%B6%E9%97%B4.png" aria-label="放大对比图" title="放大对比图"><span class="sheet"><img src="../%E6%97%A0%E6%B3%A8%E9%87%8A%E5%8E%9F%E5%9B%BE/99%20%E7%94%A8%E7%8A%B6%E6%80%81%E5%8F%98%E5%8C%96%E4%BA%A4%E4%BB%A3%E6%97%B6%E9%97%B4.png" width="1800" height="1446" alt="两版先画一球顶着樱桃的冰淇淋和等在空椅对面的人。A 回到原样的冰淇淋，B 画它化成一摊，樱桃滑到一边。"></span></a><div class="bar"><div class="modes" role="group" aria-label="切换图版"><button type="button" data-part="0" aria-pressed="true" title="对照"><span>对照</span><span class="long"></span></button><button type="button" data-part="1" aria-pressed="false" title="A 原样重现"><span>A</span><span class="long"> 原样重现</span></button><button type="button" data-part="2" aria-pressed="false" title="B 逐渐融化"><span>B</span><span class="long"> 逐渐融化</span></button></div><button type="button" class="enlarge"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6"/></svg> 放大</button></div></figure><p><strong>她只往门口瞥了一眼，还是早就等急了？</strong> 看 A，目光从冰淇淋转到空椅子，又回到冰淇淋上。原样重复一次，读者能陪她等这一拍，却说不准过去了多久。</p>
+<p>B 的椅子仍空着，盘子里的冰淇淋已经摊平，樱桃也滑了下来。读者记得第一格的圆球，才会把最后一格的白色看成融化的结果。<strong>要用变化交代时间，先让人看见变化之前的样子。</strong></p>
+<h3>按故事需要的精度选画面</h3>
+<ol>
+<li><strong>只等一句回答。</strong> 保持机位，让对方停在半张着嘴的那一刻，回答慢一拍再来。</li>
+<li><strong>中间省掉一段。</strong> 挑个能自己变化的东西，让它和人物留在同一处。再画时保留盘子、樱桃等容易辨认的细节，尽量少改视角。</li>
+<li><strong>迟了几分钟会改写结果。</strong> 让约定时间和当前时间都能查到。读者知道约的是八点，再给八点二十的手机屏幕就够了。</li>
+</ol>
+<blockquote>
+<p><strong>避免拿气氛当计时器。</strong> 冰淇淋化了能让人感到久等，室温、日晒都影响融化速度。若要表现坐立难安的几秒钟，完整的冰淇淋反而合用。</p>
+</blockquote>
+<p><strong>换个场景</strong>　两人商量了一整夜。开头烛火还齐着窗框横档，谈完蜡烛只剩一截，窗外的天也泛白了。中间不必每隔一页画一次钟面。</p>
+<p class="credits">图例 <a href="../index.html#time-trace">99 用状态变化交代时间</a> · <a href="../index.html#time-ellipsis">31 时间省略</a> · <a href="../index.html#same-place-time">42 同景异时</a><br />
+参考 <a href="https://medibangpaint.com/use/2021/09/mangatutorialforbeginners06/" target="_blank" rel="noopener noreferrer" class="ref">MediBang 的构图讲座</a> · <a href="https://memoriainc.com/blog/manga-scene-tsunagi" target="_blank" rel="noopener noreferrer" class="ref">COMISTA 的场景衔接练习</a></p>
+</div><div class="folio"><span>用物件的变化交代时间</span><b>04</b></div></section>
+<section id="character-knowledge" aria-labelledby="t-character-knowledge" class="pair" data-story="门铃" data-question="她从哪一格起，才看得见门外的花？"><div class="running"><strong>漫画格叙事连续性</strong><span>分镜与画格设计</span></div><h2 id="t-character-knowledge"><em>05</em><span class="regular">读者看见了，角色何时才知道</span></h2><div class="text"><figure data-axis="x" data-count="2" style="--ratio:1800/1409"><a class="view" href="../%E6%97%A0%E6%B3%A8%E9%87%8A%E5%8E%9F%E5%9B%BE/100%20%E8%A7%92%E8%89%B2%E8%8E%B7%E7%9F%A5%E4%BF%A1%E6%81%AF%E7%9A%84%E6%97%B6%E6%9C%BA.png" aria-label="放大对比图" title="放大对比图"><span class="sheet"><img src="../%E6%97%A0%E6%B3%A8%E9%87%8A%E5%8E%9F%E5%9B%BE/100%20%E8%A7%92%E8%89%B2%E8%8E%B7%E7%9F%A5%E4%BF%A1%E6%81%AF%E7%9A%84%E6%97%B6%E6%9C%BA.png" width="1800" height="1409" alt="每排从右往左。门外有人捧着向日葵，门内的女孩听见门铃，圆形视野里出现访客。A 把认出花的心声放在看门镜前，B 放在看过之后。"></span></a><div class="bar"><div class="modes" role="group" aria-label="切换图版"><button type="button" data-part="0" aria-pressed="true" title="对照"><span>对照</span><span class="long"></span></button><button type="button" data-part="1" aria-pressed="false" title="A 先有心声"><span>A</span><span class="long"> 先有心声</span></button><button type="button" data-part="2" aria-pressed="false" title="B 看后再想"><span>B</span><span class="long"> 看后再想</span></button></div><button type="button" class="enlarge"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6"/></svg> 放大</button></div></figure><p><strong>门铃能告诉她，来客手里拿的是什么花吗？</strong> 假定这是一次事先没说过的惊喜。A 的读者先在门外看见了向日葵。女孩还隔着门就想到了花名，读者容易替她把自己看过的画面算进去。</p>
+<p>B 的圆形画面把门内的目光和门外的花束接起来。等到她在心里叫出花名，读者就能把笑容和那束花联系起来。<strong>同一个物件再画一次，可以用来交代又有谁知道了它。</strong></p>
+<h3>从一句话倒查人物的消息来源</h3>
+<ol>
+<li><strong>找最具体的词。</strong> “有人来了”“是他”“他带了向日葵”，每句话需要的依据都不同。铃响能说明有人按铃，熟悉的声音或许能认人。</li>
+<li><strong>暂时遮住人物看不见的画格。</strong> 留下她能看到、听到或已经得知的内容。只凭这些，花名从哪里来？</li>
+<li><strong>把依据放到判断前。</strong> 可以让她凑近门镜，再用圆形取景给出所见。也可以让来客先在门外说出花名，省下主观镜头。</li>
+</ol>
+<blockquote>
+<p><strong>避免把猜测写成确认。</strong> 她可以先想“会是花吗？”如果前文已约好要送向日葵，或她刚收到照片，A 的时机也有依据。</p>
+</blockquote>
+<p><strong>换个场景</strong>　隔墙听见杯子碎了，隔壁的人问“谁打碎的？”很自然。要让他直接喊出人名，前面先给一声认得出的道歉。</p>
+<p class="credits">图例 <a href="../index.html#character-knowledge">100 角色获知信息的时机</a> · <a href="../index.html#subjective-view">17 主观镜头</a> · <a href="../index.html#dramatic-irony">32 戏剧性反讽</a> · <a href="../index.html#thought-balloon">80 圆点尾心声气泡</a><br />
+参考 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10259188/" target="_blank" rel="noopener noreferrer" class="ref">漫画主观视点的跨文化研究</a></p>
+</div><div class="folio"><span>读者看见了，角色何时才知道</span><b>05</b></div></section>
+<section id="reaction-first" aria-labelledby="t-reaction-first" class="pair" data-story="夏夜" data-question="最后一格把你的注意力留在了哪里？"><div class="running"><strong>漫画格叙事连续性</strong><span>分镜与画格设计</span></div><h2 id="t-reaction-first"><em>06</em><span class="regular">先画反应，怎样让读者等到答案</span></h2><div class="text"><figure data-axis="x" data-count="2" style="--ratio:1800/1365"><a class="view" href="../%E6%97%A0%E6%B3%A8%E9%87%8A%E5%8E%9F%E5%9B%BE/101%20%E5%85%88%E7%94%BB%E5%8F%8D%E5%BA%94%EF%BC%8C%E5%BB%B6%E5%90%8E%E6%8F%AD%E7%A4%BA.png" aria-label="放大对比图" title="放大对比图"><span class="sheet"><img src="../%E6%97%A0%E6%B3%A8%E9%87%8A%E5%8E%9F%E5%9B%BE/101%20%E5%85%88%E7%94%BB%E5%8F%8D%E5%BA%94%EF%BC%8C%E5%BB%B6%E5%90%8E%E6%8F%AD%E7%A4%BA.png" width="1800" height="1365" alt="先看河对岸的灯火。A 接烟花，再接仰望的脸。B 把同样大小的两格对调，先看亮起的脸，再看烟花。"></span></a><div class="bar"><div class="modes" role="group" aria-label="切换图版"><button type="button" data-part="0" aria-pressed="true" title="对照"><span>对照</span><span class="long"></span></button><button type="button" data-part="1" aria-pressed="false" title="A 先看夜空"><span>A</span><span class="long"> 先看夜空</span></button><button type="button" data-part="2" aria-pressed="false" title="B 先看表情"><span>B</span><span class="long"> 先看表情</span></button></div><button type="button" class="enlarge"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6"/></svg> 放大</button></div></figure><p><strong>两版都是同一场烟花，哪一版的结尾更像在写人？</strong> A 先让你看夜空，再停在一张仰起的脸上。已经知道她看见了什么，读者便有余暇看微张的嘴和眼神。</p>
+<p>B 先让脸从夜色里亮起来，眼睛望向画外的上方。读者能问出“天上有什么？”下一格烟花给出回答。<strong>人物已经看到了，读者可以晚一格才看到。</strong></p>
+<h3>想把哪一幅画留到最后</h3>
+<ol>
+<li><strong>先选结尾。</strong> 想让读者体会人物的感受，先画她面对的事。要让读者跟着她发现什么，先借她的表情引出问题。</li>
+<li><strong>让问题有方向。</strong> 看向门口、低头读一行字、脸被屏幕照亮，都能缩小答案的范围。只画一张惊讶的脸，可能连该往哪儿看都不知道。</li>
+<li><strong>盖住揭晓格。</strong> 试着说出此刻最想问的问题。揭开后，检查这幅画是否正好回答它。</li>
+</ol>
+<blockquote>
+<p><strong>别把同页的顺序当成保密手段。</strong> 读者可能先扫到大片烟花。本页适合比较落点。若关键人物必须藏到最后一刻，就把答案放到翻页后。</p>
+</blockquote>
+<p><strong>换个场景</strong>　一封录取通知。先给“录取”，再画母亲把纸抚平，读的是她的反应。先给她颤动的嘴角，最后露出那两个字，读的是结果。</p>
+<p class="credits">图例 <a href="../index.html#reaction-first">101 先画反应，延后揭示</a> · <a href="../index.html#anticipation-reaction">28 反应镜头</a> · <a href="../index.html#page-turn-hook">33 翻页悬念</a><br />
+参考 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10259188/" target="_blank" rel="noopener noreferrer" class="ref">漫画主观视点的跨文化研究</a> · <a href="https://jumpsq.shueisha.co.jp/contents/manganogokui7/interview4.html" target="_blank" rel="noopener noreferrer" class="ref">《Jump SQ.》谈揭晓时机</a></p>
+</div><div class="folio"><span>先画反应，怎样让读者等到答案</span><b>06</b></div></section>
+<section id="sound-overlap" aria-labelledby="t-sound-overlap" class="pair" data-story="鲸鱼飞过屋顶" data-question="第一声铃响时，你还看得见鲸鱼吗？"><div class="running"><strong>漫画格叙事连续性</strong><span>分镜与画格设计</span></div><h2 id="t-sound-overlap"><em>07</em><span class="regular">换了场景，让同一声接过去</span></h2><div class="text"><figure data-axis="x" data-count="2" style="--ratio:1800/1590"><a class="view" href="../%E6%97%A0%E6%B3%A8%E9%87%8A%E5%8E%9F%E5%9B%BE/102%20%E8%AE%A9%E5%A3%B0%E9%9F%B3%E8%B7%A8%E6%A0%BC%E8%BD%AC%E5%9C%BA.png" aria-label="放大对比图" title="放大对比图"><span class="sheet"><img src="../%E6%97%A0%E6%B3%A8%E9%87%8A%E5%8E%9F%E5%9B%BE/102%20%E8%AE%A9%E5%A3%B0%E9%9F%B3%E8%B7%A8%E6%A0%BC%E8%BD%AC%E5%9C%BA.png" width="1800" height="1590" alt="三幅画依次是屋顶上空的鲸鱼、床头闹钟和睁眼的人。两边都有三个“铃”字。A 全部排在闹钟旁，B 从梦中开始，经过格沟落到闹钟旁。"></span></a><div class="bar"><div class="modes" role="group" aria-label="切换图版"><button type="button" data-part="0" aria-pressed="true" title="对照"><span>对照</span><span class="long"></span></button><button type="button" data-part="1" aria-pressed="false" title="A 切入卧室再响"><span>A</span><span class="long"> 切入卧室再响</span></button><button type="button" data-part="2" aria-pressed="false" title="B 梦里先响"><span>B</span><span class="long"> 梦里先响</span></button></div><button type="button" class="enlarge"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6"/></svg> 放大</button></div></figure><p><strong>第一声铃响时，鲸鱼还在天上吗？</strong> A 把三个“铃”字都放在床头。读者先切回卧室，看到闹钟就知道响声从哪儿来。</p>
+<p>B 让第一声闯进天空，第二声压在格沟上，末声落到闹钟旁。鲸鱼和卧室之间没有共同的景物，<strong>同一串声音却能带着读者从一处走到另一处。</strong> 这种用声音连接场景的手法叫声桥。</p>
+<h3>先选声音从哪里进来</h3>
+<ol>
+<li><strong>给声音找一个出处。</strong> 下个场景要有能认出的声源，或有人明确回应它。只有一声“哗”，读者可能不知道是雨还是掌声。</li>
+<li><strong>排好第一声和最后一声。</strong> 想让现实逐渐侵入梦境，就把起音提前。让后面的字保留相近的笔形和节奏，视线顺着字落到声源旁。</li>
+<li><strong>盖上声音再读。</strong> 无字时仍该知道三格的顺序。加回去后，检查它有没有误把视线带到隔壁一列。</li>
+</ol>
+<blockquote>
+<p><strong>避免为了跨格把字压在关键动作上。</strong> 跨过去的是声音，字可以分开排。若要突然惊醒，把梦留得很安静，切到闹钟时再让声音出现。</p>
+</blockquote>
+<p><strong>换个场景</strong>　客厅里，两人说到一半，画外先响起一声长哨。下一格厨房里的水壶冒着蒸汽。再回到客厅，人已经起身，谈话就这样被打断了。</p>
+<p class="credits">图例 <a href="../index.html#sound-overlap">102 让声音跨格转场</a> · <a href="../index.html#sound-bridge">46 声音桥</a> · <a href="../index.html#sound-graphic">48 拟声字</a><br />
+参考 <a href="https://soundofcomics.sdsu.edu/sound-effects/" target="_blank" rel="noopener noreferrer" class="ref">圣迭戈州立大学的漫画声音研究</a> · <a href="https://www.tcj.com/the-precisely-rendered-blam-alley-oop-in-1939/" target="_blank" rel="noopener noreferrer" class="ref">《The Comics Journal》跨格植字实例</a></p>
+</div><div class="folio"><span>换了场景，让同一声接过去</span><b>07</b></div></section></main>
+</div>
+<dialog aria-label="放大对比图">
+  <header><strong></strong><button class="restore" type="button">原始大小</button><button type="button" class="close" aria-label="关闭大图">×</button></header>
+  <div class="zoom" tabindex="0"><img alt=""></div>
+</dialog>
+<script>
+const one=(q,p=document)=>p.querySelector(q)
+const all=(q,p=document)=>[...p.querySelectorAll(q)]
+const dialog=one('dialog'), screenImg=one('.zoom img'), zoom=one('.zoom')
+const links=all('nav a'), units=all('main section'), select=one('select')
+one('.print').onclick=()=>window.print()
+select.onchange=()=>{location.hash=select.value}
+let active=-1,pending=false
+function mark(){
+  pending=false
+  const y=one('.mast').offsetHeight+Math.min(140,innerHeight*.2)
+  const max=document.documentElement.scrollHeight-innerHeight
+  const ratio=max>0?Math.max(0,Math.min(scrollY/max,1)):1
+  one('.progress').style.width=(ratio*100)+'%'
+  let i=0
+  for(const [j,sec] of units.entries())if(sec.getBoundingClientRect().top<=y)i=j
+  if(max>0&&max-scrollY<3)i=units.length-1
+  if(i!==active){
+    if(active!==-1)links[active].removeAttribute('aria-current')
+    links[i].setAttribute('aria-current','location')
+    select.value=units[i].id
+    const menu=one('aside'), item=links[i]
+    if(menu.clientHeight>0 && (item.offsetTop<menu.scrollTop || item.offsetTop+item.offsetHeight>menu.scrollTop+menu.clientHeight)){
+      menu.scrollTop=item.offsetTop-Math.max(0,menu.clientHeight/2)
+    }
+    active=i
+  }
+}
+function schedule(){if(!pending){pending=true;requestAnimationFrame(mark)}}
+addEventListener('scroll',schedule,{passive:true})
+addEventListener('resize',schedule)
+addEventListener('pageshow',schedule)
+mark()
+function actual(full){
+  zoom.classList.toggle('actual',full)
+  one('.restore').textContent=full?'适应窗口':'原始大小'
+  zoom.scrollTop=0;zoom.scrollLeft=0
+}
+one('.close').onclick=()=>dialog.close()
+dialog.addEventListener('close',()=>{screenImg.removeAttribute('src')})
+let preview=null
+const tile=document.createElement('div')
+zoom.append(tile);tile.append(screenImg)
+function setPreview(){
+  if(!preview)return
+  const f=preview.fig, img=one('img',f)
+  const n=Number(f.dataset.count),part=preview.index
+  const x=part&&f.dataset.axis==='x'?n:1, y=part&&f.dataset.axis==='y'?n:1
+  const w=Number(img.getAttribute('width'))/x,h=Number(img.getAttribute('height'))/y
+  const scale=zoom.classList.contains('actual')?1:Math.min((zoom.clientWidth-21)/w,(zoom.clientHeight-21)/h,1)
+  tile.style.cssText='overflow:hidden;position:relative;flex:none;margin:auto;width:'+w*scale+'px;height:'+h*scale+'px'
+  screenImg.style.cssText='position:absolute;display:block;max-width:none;max-height:none;top:0;left:0;width:'+(x*100)+'%;height:auto;transform:translate('+(x>1?-(part-1)*100/x:0)+'%,'+(y>1?-(part-1)*100/y:0)+'%)'
+  const s=f.closest('section'),heading=one('h2',s)
+  one('dialog strong').textContent=one('em',heading).textContent+'　'+(document.body.classList.contains('trial-on')?s.dataset.story:one('.regular',heading).textContent)
+  all('button',one('.dialog-modes')).forEach((el,i)=>el.setAttribute('aria-pressed',String(i===part)))
+}
+const switchSize=()=>{actual(!zoom.classList.contains('actual'));setPreview()}
+one('.restore').onclick=zoom.onclick=switchSize
+const opts=document.createElement('div')
+opts.className='dialog-modes'
+one('dialog header').after(opts)
+dialog.addEventListener('close',()=>{preview=null})
+function enlarge(figure,index){
+  const pic=one('img',figure)
+  screenImg.src=pic.src;screenImg.alt=pic.alt
+  preview={fig:figure,index}
+  opts.replaceChildren()
+  all('.modes button',figure).forEach((btn,i)=>{
+    const copy=document.createElement('button')
+    copy.textContent=btn.title;copy.type='button'
+    copy.onclick=()=>{preview.index=i;actual(false);setPreview()}
+    opts.append(copy)
+  })
+  actual(false);dialog.showModal();setPreview();one('.close').focus()
+}
+dialog.addEventListener('keydown',e=>{
+  if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&preview&&!zoom.classList.contains('actual')&&opts.children.length){
+    const keys=opts.children.length
+    opts.children[(preview.index+(e.key==='ArrowLeft'?-1:1)+keys)%keys].click()
+    e.preventDefault()
+  }
+})
+addEventListener('resize',setPreview)
+const chooseVersion=new WeakMap()
+all('figure').forEach(f=>{
+  const buttons=all('.modes button',f)
+  const img=one('img',f),sheet=one('.sheet',f),n=Number(f.dataset.count)
+  let chosen=0
+  const choose=part=>{
+    const x=part&&f.dataset.axis==='x'?n:1,y=part&&f.dataset.axis==='y'?n:1
+    const w=Number(img.getAttribute('width')),h=Number(img.getAttribute('height'))
+    buttons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===part)))
+    f.classList.toggle('focus-x',x>1)
+    f.classList.toggle('focus-y',y>1)
+    sheet.style.aspectRatio=(w/x)+' / '+(h/y)
+    img.style.width=(100*x)+'%'
+    img.style.transform='translate('+(x>1?-(part-1)*100/x:0)+'%,'+(y>1?-(part-1)*100/y:0)+'%)'
+    chosen=part
+    schedule()
+  }
+  chooseVersion.set(f,choose)
+  buttons.forEach((button,i)=>button.onclick=()=>{choose(i)
+    const r=one('.bar',f).getBoundingClientRect()
+    if(r.bottom>innerHeight-3 || r.top<one('.mast').offsetHeight)f.scrollIntoView({block:'start'})
+  })
+  one('.enlarge',f).onclick=()=>enlarge(f,chosen)
+  one('.view',f).onclick=e=>{
+    if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+    e.preventDefault();enlarge(f,chosen)
+  }
+})
+// 试读只替换屏幕上的提示，不改插图和印刷版。翻阅其他章节时仍可单独打开讲解。
+const trial=one('.trial')
+if(trial){
+  const lessons=units.filter(s=>s.classList.contains('pair')).map(s=>{
+    const i=units.indexOf(s),link=one('span',links[i]),opt=select.options[i],h=one('h2',s)
+    const label=link.textContent,option=opt.textContent
+    const prompt=document.createElement('span'),question=document.createElement('small')
+    prompt.className='test-text'
+    question.textContent=s.dataset.question
+    prompt.append(s.dataset.story,question);h.append(prompt)
+    const panel=one('.bar',s), answer=document.createElement('button')
+    answer.type='button';answer.className='reveal';answer.textContent='看讲解'
+    const group=document.createElement('div')
+    group.className='lesson';group.id='lesson-'+s.id
+    const area=one('.text',s)
+    const first=one('figure',s)
+    while(first.nextSibling)group.append(first.nextSibling)
+    area.append(group)
+    answer.setAttribute('aria-controls',group.id)
+    panel.insertBefore(answer,one('.enlarge',panel))
+    function reveal(show){
+      s.classList.toggle('reading',show)
+      answer.setAttribute('aria-expanded',String(show))
+      answer.textContent=show?'收起讲解':'看讲解'
+    }
+    answer.onclick=()=>{
+      const open=!s.classList.contains('reading')
+      reveal(open)
+      if(open)chooseVersion.get(first)(0)
+      if(open && panel.getBoundingClientRect().bottom>innerHeight*.6)panel.scrollIntoView({block:'start'})
+      if(!open && h.getBoundingClientRect().top<one('.mast').offsetHeight)s.scrollIntoView({block:'start'})
+      schedule()
+    }
+    const modes=all('.modes button',s)
+    let previous=0
+    modes.forEach(btn=>btn.dataset.caption=btn.title)
+    return on=>{
+      link.textContent=on?s.dataset.story:label
+      opt.textContent=on?one('em',h).textContent+'　'+s.dataset.story:option
+      modes.forEach((btn,j)=>btn.title=on&&j?String.fromCharCode(64+j)+' 版':btn.dataset.caption)
+      if(on){
+        previous=Number(one('.modes button[aria-pressed=true]',s).dataset.part)
+        chooseVersion.get(first)(1)
+      }else{
+        chooseVersion.get(first)(previous)
+      }
+      reveal(!on)
+    }
+  })
+  function setReading(enabled,restore){
+    trial.setAttribute('aria-pressed',String(enabled))
+    trial.textContent=enabled?'退出试读':'先试读'
+    document.body.classList.toggle('trial-on',enabled)
+    lessons.forEach(fn=>fn(enabled))
+    if(restore)restore.scrollIntoView({block:'start'})
+    schedule()
+  }
+  trial.hidden=false
+  trial.onclick=()=>setReading(trial.getAttribute('aria-pressed')!=='true',units[Math.max(0,active)])
+  setReading(new URLSearchParams(location.search).has('try'),null)
+}
+
+</script>
+</body>
+</html>

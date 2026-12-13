@@ -1,0 +1,80 @@
+/* 逐格检查。原剧本和正文来自同一份 Markdown。 */
+.try-source,.cut-tools,.cut-masks{display:none}
+@media screen{
+.scripted .manuscript{background:#fffdf7;border:1px solid #d8d2c4;padding:13px 17px;border-radius:4px;font-size:1em!important;line-height:1.85}
+.scripted .manuscript strong{color:#893c24;letter-spacing:.08em}
+.scripted .view{isolation:isolate}
+.scripted .bar{display:flex;flex-wrap:wrap;gap:7px 12px}
+.scripted .save-sheet{margin-left:auto;font-size:13px;white-space:nowrap}
+.scripted .modes{flex-wrap:wrap}
+.scripted .cut-tools{display:flex;align-items:center;flex-wrap:wrap;gap:6px 15px;padding:10px 0 4px;font-size:13px;line-height:1.5;letter-spacing:0}
+.cut-helper{color:var(--dim)}
+.cut-steps,.omit-pick{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.cut-steps button{border-radius:4px;border:1px solid #bcb6a7;background:#fffdf7;padding:5px 12px;font-weight:600;font-size:14px;line-height:1.55}
+.cut-steps .step-mode,.cut-steps .cut-next{border-color:var(--ink);background:var(--ink);color:#fffdf6}
+.cut-steps button:not(:disabled):hover{background:#ffe5a4;color:#342914;border-color:#af8441}
+.cut-steps .omit-number{padding-inline:10px;min-width:34px}
+.cut-steps .omit-number[aria-pressed=true]{background:var(--gold);color:#372700;border-color:#a18a51}
+.cut-steps button:disabled{opacity:.47;cursor:default}
+.scripted .cut-count{min-width:72px;text-align:center;font-size:14px;font-variant-numeric:tabular-nums}
+.scripted .try-source summary{cursor:pointer;font-size:14px;font-weight:670;text-decoration:underline;text-decoration-color:#958977;text-underline-offset:4px}
+.scripted .try-source[open] summary{margin-bottom:10px}
+.scripted .try-source .manuscript{margin:0 0 5px}
+.scripted .try-question{font-weight:650;color:#723323;font-size:.94em}
+.scripted .try-question::before{content:"想一想　";color:var(--dim)}
+.trial-on .scripted:not(.reading) .try-source{display:block;margin:6px 0}
+.trial-on .scripted .test-text small,.scripted.testing .text>:not(figure){display:none!important}
+.trial-on .scripted .save-sheet{margin-left:0}
+.scripted .drill.focus-x .view{--limit:min(100%,calc(max(310px,100svh - var(--mast) - 158px) * var(--ratio) / 2));cursor:pointer}
+.drill .cut-masks{display:block;position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.cut-cover{display:grid;place-items:center;position:absolute;overflow:hidden}
+.cut-cover.missing{background:#f3f1eb;box-shadow:inset 0 0 0 1.5px #ccc5b5}
+.drill:not(.uncovering) .cut-cover.missing{background:repeating-linear-gradient(135deg,#f4f2eb,#f4f2eb 7px,#e9e5da 7px,#e9e5da 8px)}
+.cut-cover .omitted{color:#625949;font:650 clamp(12px,1vw,14px)/1.6 var(--sans);text-align:center;background:#fffefa;border:1px solid #d5cebd;border-radius:3px;padding:4px 8px}
+.script-topic nav .divider+a{margin-top:3px}
+.script-topic nav a{padding-block:9px}
+}
+@media screen and (max-width:720px){
+.scripted .cut-helper{display:none}
+.scripted .cut-steps,.omit-pick{gap:5px}
+.scripted .cut-tools{padding-top:7px}
+.scripted .bar{gap:4px}
+.scripted .bar .modes button{min-width:33px;padding-inline:7px}
+.scripted .cut-steps button{font-size:13px;padding:6px 9px;min-height:36px}
+.scripted .manuscript{padding:10px 12px}
+.scripted .bar .save-sheet{font-size:12px}
+.scripted .bar .enlarge{gap:3px}
+.scripted .cut-count{min-width:57px;font-size:12px}
+.manual .actions{gap:9px}
+.manual .brand svg{display:none}
+}
+@media screen and (max-width:535px){
+.manual h1{font-size:16px}
+.manual .actions a[href="../index.html#dialogue-angles"]{display:none}
+.manual .actions{font-size:12px;gap:7px}
+.script-topic .brand svg{display:none}
+}
+@media screen and (max-width:405px){
+.trial-on .scripted .save-sheet{display:none}
+.script-topic .actions{gap:6px}
+.script-topic h1,.manual h1{font-size:15px}
+.cut-steps .omit-number{min-width:28px}
+}
+@media screen and (max-width:358px){
+.manual .actions a[href="continuity.html"]{display:none}
+.script-topic .actions a[href="index.html"]{display:none}
+.trial-on .scripted .enlarge svg{display:none}
+.script-topic h1,.manual h1{font-size:14px}
+.scripted .cut-steps button{padding:6px}
+}
+@media print{
+.scripted .manuscript{font-size:10.8pt!important;background:#f5f2ea;border-left:1mm solid #aea083;padding:1.6mm 3mm}
+.scripted .text{font-size:10.6pt;line-height:1.61}
+.scripted .text h3{margin-top:3.4mm}
+.scripted p,.scripted ol{margin-bottom:2.4mm}
+.scripted li+li{margin-top:1.2mm}
+.scripted blockquote{margin:2.8mm 0;padding:2mm 3mm}
+.scripted blockquote p{margin:0}
+.scripted .credits{margin-top:2.5mm;line-height:1.63}
+.scripted .sheet img{max-height:100mm}
+}

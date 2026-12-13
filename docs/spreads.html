@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>漫画跨页编排</title>
+<style>
+:root{--ink:#272720;--paper:#f5f3ed;--soft:#f6f3eb;--white:#fffefa;--rule:#d6d1c5;--dim:#696355;--accent:#a63722;--gold:#ffe293;--sans:"Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif;--serif:"Noto Serif SC","Songti SC","SimSun",serif;--mast:67px;--gutter:clamp(22px,3.8vw,64px)}
+*,*:before,*:after{box-sizing:border-box}
+body,h1,h2,h3,p,ol,ul,figure,blockquote,dialog{margin:0}
+html{background:var(--paper);color:var(--ink);scroll-padding-top:var(--mast);scrollbar-gutter:stable}
+body{font:16px/1.85 var(--sans);text-autospace:normal}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em;text-decoration-color:#a0947d}
+a:hover{color:#983820;text-decoration-color:currentColor}
+button,select{font:inherit;color:inherit;background:none;cursor:pointer;border:0;padding:0}
+button,a{-webkit-tap-highlight-color:transparent}
+button:hover{color:#923821}
+:focus-visible{outline:3px solid #b86827;outline-offset:3px}
+::selection{color:#272720;background:#ffe293}
+.skip{position:fixed;left:8px;top:-80px;padding:6px;background:var(--gold);z-index:30}
+.skip:focus{top:5px}
+.mast{position:sticky;z-index:3;top:0;background:#fffdf6;border-bottom:2px solid var(--ink)}
+.top,.book{width:min(100%,1248px);padding-inline:var(--gutter);margin:0 auto}
+.top,.brand,.actions,.back,.print,.bar,.modes,.enlarge,dialog header,.restore{display:flex;align-items:center}
+.top{height:calc(var(--mast) - 2px);justify-content:space-between;gap:20px}
+.brand{gap:10px;text-decoration:none}
+.brand:hover{color:inherit}
+.brand svg{width:38px;height:38px}
+h1{font-size:22px;line-height:1.18;font-weight:850;letter-spacing:-.03em}
+.actions{gap:23px;font-size:14px;font-weight:550;white-space:nowrap}
+.actions a{text-decoration:none}
+.back,.print,.enlarge,.restore{gap:7px}
+.print{border:1px solid #c2bdaf;background:#fff;border-radius:5px;padding:4px 12px}
+.progress{position:absolute;bottom:-2px;left:0;background:#b03d25;width:0;height:2px}
+.book{display:grid;grid-template-columns:minmax(226px,258px) minmax(0,1fr);gap:clamp(24px,4.4vw,68px);align-items:start}
+aside{position:sticky;top:calc(var(--mast) + 28px);max-height:calc(100vh - var(--mast) - 48px);overflow:auto;padding:1px}
+.eyebrow{display:flex;justify-content:space-between;margin:0 8px 12px;padding-bottom:11px;border-bottom:1px solid #c5c0b2;font-size:13px;letter-spacing:.06em;color:var(--dim);font-weight:650}
+nav a{display:flex;align-items:flex-start;padding:12px 8px;gap:10px;font-size:14px;line-height:1.55;font-weight:500;text-decoration:none;border-radius:4px}
+nav a+ a{margin-top:2px}
+nav a:hover{background:#ebe6d8;color:var(--ink)}
+nav a[aria-current]{background:#ffe8a8;font-weight:750;color:#201d17}
+em{font:700 14px/1.55 Consolas,"Liberation Mono",monospace;font-style:normal;color:#827a69}
+nav em{min-width:22px;line-height:1.62}
+nav [aria-current] em{color:#71311d}
+nav a:last-child{margin-top:11px;border-top:1px solid #d8d0c1;border-radius:0;padding-top:15px}
+main{min-width:0;max-width:832px;padding:0 0 55px}
+section{padding:25px 0 42px;position:relative}
+section+section{border-top:2px solid var(--ink);padding-top:38px}
+h2{font:850 clamp(26px,2.45vw,33px)/1.32 var(--serif);letter-spacing:.015em;display:flex;align-items:baseline;gap:.46em;margin:0 0 20px}
+h2 em{font:700 .89em/1 Consolas,"Liberation Mono",monospace;letter-spacing:-.04em;color:var(--accent)}
+h3{font-size:1.21em;letter-spacing:.015em;line-height:1.55;font-weight:760;margin:28px 0 12px}
+h3:before{display:inline-block;vertical-align:-.1em;content:"";height:1em;width:4px;margin-right:10px;background:var(--accent)}
+p,ol,ul,blockquote,figure,.matrix{margin:0 0 17px}
+.text{font-size:clamp(16px,1.3vw,17px);line-height:1.93;letter-spacing:.012em;overflow-wrap:anywhere}
+.text>p:first-of-type:not(.credits){font-size:1.075em;line-height:1.88}
+strong{font-weight:750}
+.text ol,.text ul{padding-inline-start:1.65em}
+.text li::marker{font-weight:750;color:var(--accent)}
+li+li{margin-top:8px}
+blockquote{border-left:4px solid #dfa73c;background:#fff6d9;padding:13px 19px 14px;margin:22px 0}
+blockquote p:last-child,.text>:last-child{margin-bottom:0}
+.credits{font-size:13.5px;line-height:2.02;color:var(--dim);border-top:1px solid var(--rule);padding:13px 0 0;margin-top:25px}
+.credits a{display:inline-block;color:#494334}
+.credits .ref:after{content:"↗";font:12px Arial;vertical-align:super;margin-left:2px}
+.matrix{width:100%;line-height:1.7;font-size:.95em;border-top:1.5px solid #726c5f;border-bottom:1px solid #ada592}
+table{border-collapse:collapse;text-align:left;width:100%;table-layout:fixed}
+td,th{vertical-align:top;padding:11px 13px}
+th{background:#eae5d8;font-weight:720}
+td{background:#fffefa;border-top:1px solid #e2ddce}
+td:first-child,th:first-child{font-weight:680;width:26%}
+td:nth-child(2),th:nth-child(2){width:34%}
+figure{margin:0 0 19px}
+.view{display:block;cursor:zoom-in;text-decoration:none;width:min(100%,var(--limit,100%));background:white;margin:0 auto}
+.sheet{position:relative;display:block;overflow:hidden;aspect-ratio:var(--ratio)}
+.sheet img{display:block;width:100%;height:auto;position:absolute;inset:0 auto auto 0;transform-origin:top left}
+figure.focus-x .view{--limit:520px}
+figure.focus-y .view{--limit:100%}
+.bar{justify-content:space-between;gap:6px;padding-top:9px;font-size:13px;line-height:1.6;letter-spacing:0}
+.modes{border:1px solid #c8c2b5;border-radius:5px;background:#fffefa;padding:2px;gap:1px}
+.modes:empty{border:none;background:none}
+.bar button{border-radius:3px;padding:4px 11px;font-weight:550}
+.modes button[aria-pressed=true]{background:var(--ink);color:white}
+.enlarge{color:var(--dim)}
+.enlarge:hover{background:#e8e3d7;color:var(--ink)}
+.mobile,.running,.folio{display:none}
+dialog{position:fixed;inset:0;height:100%;height:100dvh;width:100vw;max-height:none;max-width:none;border:0;padding:0;color:white;background:#181814}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:#181814}
+dialog header{padding:10px 22px;gap:18px;font-size:14px;background:#292923;min-height:58px}
+dialog header strong{margin-right:auto;line-height:1.4}
+dialog button{flex-shrink:0;color:white;padding:4px 10px}
+dialog button:hover{color:var(--gold)}
+.close{font:27px/1.2 Arial}
+.dialog-modes{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:8px;font-size:13px;line-height:1.4}
+.dialog-modes:empty{display:none}
+.dialog-modes button{border-radius:3px;padding:6px 10px}
+.dialog-modes button[aria-pressed=true]{background:#ffe293;color:var(--ink)}
+.zoom{overflow:auto;display:flex;flex:1;overscroll-behavior:contain;padding:10px;cursor:zoom-in}
+.zoom img{margin:auto;display:block;max-width:100%;max-height:100%;flex-shrink:0;object-fit:contain}
+.zoom.actual{cursor:zoom-out}
+.zoom.actual img{max-width:none;max-height:none}
+html:has(dialog[open]){overflow:hidden}
+@media screen and (max-width:1070px){
+.book{grid-template-columns:214px minmax(0,1fr);gap:29px}
+nav a{font-size:13px;gap:5px;padding-inline:6px}
+nav em{font-size:13px}
+}
+@media screen and (max-width:920px){
+:root{--mast:105px}
+.book{display:block;max-width:830px}
+.top{height:59px}
+aside{display:none}
+.mobile{display:flex;align-items:center;gap:15px;padding:0 var(--gutter) 6px;height:44px;font-size:14px;font-weight:630}
+.mobile select{min-width:0;max-width:100%;width:100%;display:block;padding:5px 8px;background:#f3efe4;border:1px solid #d7d0bb;border-radius:3px}
+.mobile span{white-space:nowrap;font-size:13px;color:var(--dim)}
+main{margin:0 auto}
+section+section{padding-top:24px}
+}
+@media screen and (max-width:650px){
+:root{--gutter:17px;--mast:99px}
+html{scrollbar-gutter:auto}
+.top{height:53px;gap:5px}
+h1{font-size:18px}
+.brand svg{width:28px;height:28px}
+.brand{gap:6px}
+.actions{gap:12px;font-size:12px}
+.actions a:first-child{gap:2px}
+.actions .print,.actions svg,.actions .hide{display:none}
+.mobile{gap:9px;font-size:13px}
+section{padding:21px 0 28px}
+h2{font-size:23px;margin:0 0 16px;gap:.32em}
+h3{font-size:18px;margin-top:23px}
+.text,.text>p:first-of-type:not(.credits){font-size:16px;line-height:1.86;letter-spacing:0}
+blockquote{padding:11px 13px;margin-block:19px}
+.long{display:none}
+.bar button{padding:5px 11px}
+.bar .enlarge{padding-inline:7px}
+.credits{font-size:13px}
+.credits a{display:inline}
+.matrix{font-size:14px;line-height:1.65}
+th,td{padding:9px 6px}
+td+td,th+th{border-left:1px solid #ece6db}
+dialog header{padding:10px;gap:8px;font-size:13px}
+dialog button{padding:4px}
+}
+@media screen and (max-width:365px){
+:root{--gutter:12px}
+h1{font-size:16px}
+.brand svg{width:24px;height:24px}
+.actions{gap:8px}
+h2{font-size:21px}
+.text{font-size:15px}
+.matrix{font-size:13px}
+}
+/* 画面先行的试读只在格间叙事专题中启用。 */
+[hidden],.test-text,.reveal{display:none!important}
+.pair .view{--limit:min(100%,calc(650px * var(--ratio)))}
+.pair figure.focus-x .view{--limit:min(100%,calc(720px * var(--ratio) / 2))}
+.pair figure{scroll-margin-top:10px}
+.to-topic,.trial{padding:4px 11px;font-weight:650;background:#ffe7a9;border-radius:4px;border:1px solid #cba864}
+.trial[aria-pressed=true]{background:var(--ink);color:#fff}
+.more:empty{display:none}
+.more{border-top:1px solid var(--rule);margin:15px 7px 0;padding-top:9px;display:flex;gap:20px;flex-wrap:wrap;color:var(--dim);font-size:13px}
+.manual nav a{padding-block:7px}
+nav .divider{display:block;border-top:1px solid var(--rule);margin:10px 6px 6px;padding-top:11px;color:var(--dim);font-size:13px;letter-spacing:.06em}
+nav a:last-child{padding-inline:8px}
+@media screen{
+.trial-on .pair h2 .regular,.trial-on .modes .long,.trial-on .pair:not(.reading) .text>:not(figure){display:none}
+.trial-on .pair h2 .test-text{display:block!important}
+.test-text small{display:block;font:570 .61em/1.65 var(--sans);color:#52493b;margin-top:.4em}
+.trial-on .pair .bar .reveal{display:inline-flex!important;color:#432e16;align-items:center;font-weight:650;background:#ffe4a4;border-radius:4px;padding:5px 12px;margin-left:auto}
+.trial-on .pair .bar{gap:14px}
+.trial-on .pair .view{--limit:min(100%,calc(max(495px,100svh - 292px) * var(--ratio)))}
+.trial-on .pair figure.focus-x .view{--limit:min(100%,calc(max(470px,100svh - 292px) * var(--ratio) / 2))}
+.trial-on .pair:not(.reading){padding-bottom:22px}
+.trial-on .pair:not(.reading) figure{margin-bottom:0}
+.trial-on .pair .text>p:first-of-type:not(.credits){margin-top:14px}
+}
+@media screen and (max-width:1070px){
+.actions{gap:14px}.topic .top{gap:9px}
+}
+@media screen and (max-width:740px){
+.actions{gap:12px}.actions .hide{display:none}
+}
+@media screen and (max-width:650px){
+.topic h1{font-size:17px}.topic .brand{gap:4px}
+.topic .actions{gap:10px}.trial,.to-topic{padding:4px 7px}
+.trial-on .pair .bar{gap:5px}
+.trial-on .modes button{padding:5px 10px}
+.trial-on .pair .bar .reveal{padding:5px 9px}
+.test-text small{font-size:15px}
+}
+@media screen and (max-width:415px){
+.topic .brand svg{display:none}
+.topic .actions{gap:8px}
+.topic h1{font-size:16px}
+}
+@media screen and (max-width:360px){
+.topic h1{font-size:15px}
+.topic .actions{gap:6px;font-size:11px}
+.trial,.to-topic{padding:4px}
+}
+
+@media screen and (min-width:921px) {
+  .pair .view{--limit:min(100%,calc(clamp(442px,100svh - 254px,682px) * var(--ratio)))}
+  .pair figure.focus-x .view{--limit:min(100%,calc(clamp(476px,100svh - 238px,800px) * var(--ratio) / 2))}
+  .trial-on .pair figure.focus-x .view{--limit:min(100%,calc(max(446px,100svh - 292px) * var(--ratio) / 2))}
+}
+@media screen and (max-width:650px) {
+  .trial-on .pair figure.focus-x .view{--limit:min(100%,calc(max(404px,100svh - 315px) * var(--ratio) / 2))}
+  .trial-on .pair .bar button{min-height:36px}
+}
+
+.lesson>p:first-of-type{font-size:1.075em;line-height:1.88}.lesson>:last-child{margin-bottom:0}
+@media screen and (max-width:650px){.lesson>p:first-of-type{font-size:16px;line-height:1.86}}
+@page{size:A4;margin:0}
+@media print{
+:root{--paper:white;--white:white;--ink:#1f201a}
+*{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+html,body{width:210mm;background:white;scroll-padding:0;scrollbar-gutter:auto}
+.mast,aside,.skip,dialog,.bar{display:none!important}
+.book,main{display:block;width:100%;max-width:none;margin:0;padding:0}
+section,section+section{display:flex;flex-direction:column;position:relative;width:210mm;height:296.5mm;padding:12mm 16mm 11mm;break-before:page;border:none;break-inside:avoid}
+section:first-child{break-before:auto}
+.running,.folio{display:flex;align-items:center;justify-content:space-between;font:500 9pt/1.5 var(--sans);letter-spacing:.04em;color:#6a6354}
+.running{border-bottom:1.5pt solid #302c22;padding-bottom:2.2mm}
+.running strong{color:#2b2a23;font-weight:760;letter-spacing:.11em}
+.folio{margin-top:auto;padding-top:1.6mm;border-top:.65pt solid #a39c8c}
+.folio b{font:700 11pt/1.1 Consolas,monospace;color:var(--accent)}
+h2{font-size:21pt;letter-spacing:.01em;margin:4mm 0 4.5mm;line-height:1.3}
+.text{font-size:11pt;line-height:1.67;letter-spacing:.003em}
+.text>p:first-of-type:not(.credits){font-size:11.6pt;line-height:1.68}
+p,ol,ul,.matrix{margin:0 0 3.1mm}
+h3{font-size:13.2pt;margin:4.4mm 0 2.1mm}
+li+li{margin-top:1.5mm}
+blockquote{padding:2.4mm 3.8mm;margin:3.6mm 0;border-left-width:1mm}
+.matrix{font-size:10.3pt;line-height:1.55}
+td,th{padding:2mm 2.6mm}
+.credits{font-size:8.6pt;line-height:1.7;margin-top:3.5mm;padding:2mm 0 2mm;color:#655f54}
+.credits a,.credits span{color:inherit;text-decoration:none}
+.credits .ref{border-bottom:1px dotted #a29d8f}
+.credits .ref:after{content:none}
+figure{margin:0 0 3.6mm}
+figure .view,figure .sheet{width:100%!important;max-width:none!important;aspect-ratio:auto!important;position:static;display:block}
+figure .sheet img{display:block;position:static;width:auto!important;height:auto!important;margin:auto;max-width:100%;max-height:82mm;transform:none!important;object-fit:contain}
+.lesson>p:first-of-type{font-size:11.6pt;line-height:1.68}
+.pair .sheet img{max-height:99mm}
+#turn-back .sheet img{max-height:104mm}
+.pair .text{line-height:1.63}
+.pair figure{margin-bottom:3.1mm}
+}
+/* 对页的分屏和遮挡只用于屏幕，打印始终使用未遮挡的 A、B 原图。 */
+.proof-tools,.proof-desk,.mask-note{display:none}
+@media screen{
+ .spreads{overflow-anchor:none}
+ .spread h2 .regular{text-wrap:balance}
+ .spreads .top,.spreads .book{width:min(100%,1340px)}
+ .spreads .book{grid-template-columns:244px minmax(0,1fr);column-gap:clamp(25px,3.7vw,60px)}
+ .spreads .text>p,.spreads .text>.lesson,.spreads .text>ol,.spreads .text>blockquote,.spreads .text>h3{max-width: 50rem}
+ .spread .has-proof .sheet,.zoom .proof-zoom>img{display:none}
+ .proof-desk{display:flex;align-items:stretch;width:100%;position:relative;isolation:isolate;background:white;color:var(--ink)}
+ .proof-desk.stack{flex-direction:column}
+ .proof-window{position:relative;isolation:isolate;overflow:hidden;flex:1 1 0%;min-width:0;min-height:0}
+ .proof-window[hidden]{display:none}
+ .proof-window img,.zoom .proof-window img{position:absolute;display:block;top:0;left:0;max-width:none;max-height:none;height:auto;margin:0}
+ .proof-desk[data-side="1"] .proof-window::before{content:attr(data-version);position:absolute;z-index:1;top:1.48%;left:3.3%;font:700 clamp(10px,1.4vw,16px)/1.4 Consolas,monospace;color:#38352f}
+ .proof-blind{display:block;position:absolute;inset:5.2% auto 3% 50%;width:var(--strip,0%);transform:translateX(-50%);background:linear-gradient(90deg,#ddd9d1,#bcb8ae 47%,#8a877e 50%,#bcb8ae 53%,#ddd9d1);pointer-events:none}
+ .proof-desk[data-side="1"] .proof-blind{left:0;transform:none;background:linear-gradient(90deg,#8a877e,#ddd9d1)}
+ .proof-desk[data-side="2"] .proof-blind{left:auto;right:0;transform:none;background:linear-gradient(90deg,#ddd9d1,#8a877e)}
+ .proof-tools,.binder,.choices{display:flex;align-items:center}
+ .proof-tools{justify-content:space-between;gap:9px;flex-wrap:wrap;font:550 13px/1.55 var(--sans);letter-spacing:0}
+ .proof-tools{margin-bottom:12px}
+ .choices{background:#f3f0e7;border:1px solid #cecabf;border-radius:5px;gap:2px;padding:2px}
+ .choices button,.binder button{font-weight:580;padding:4px 12px;border-radius:3px;min-height:29px;white-space:nowrap}
+ .choices button[aria-pressed=true]{background:#36362d;color:#fff}
+ .choices button:hover:not([aria-pressed=true]),.binder button:hover{background:#e9e5d9;color:#171712}
+ .binder{gap:9px;color:var(--dim)}
+ .binder button{padding-inline:8px;border:1px solid #d6cebb;background:white;color:#4f4b41}
+ .binder button[aria-pressed=true]{background:#ffedb7;color:#4b3913;border-color:#c9ab55}
+ .binder input{width:clamp(82px,10vw,162px);margin:0;accent-color:var(--accent);cursor:ew-resize}
+ .proof-value{font:600 13px/1 Consolas,monospace;width:4.3ch;color:#514d45;text-align:right}
+ .mask-note{display:block;font:500 12px/1.6 var(--sans);color:#696355;letter-spacing:0;margin:-4px 0 6px}
+ .spread .bar{gap:12px;flex-wrap:wrap;justify-content:flex-start}
+ .spread .enlarge{margin-left:auto}
+ .spread .bar .save-sheet{white-space:nowrap;font-weight:550;text-decoration:underline;text-underline-offset:4px}
+ .spread .bar button{white-space:nowrap}
+ .spread .view.has-proof{outline:1px solid #dedacf;box-shadow:0 4px 13px #4c413407}
+ .spread .view.has-proof:hover,.spread .view.has-proof:focus-visible{outline:2px solid #a69772}
+ .spread .text .credits{line-height:1.9}
+}
+@media screen and (max-width:920px){
+ .spreads .book{max-width:845px}
+}
+@media screen and (max-width:720px){
+ .proof-tools{font-size:12px;gap:5px}
+ .spread .bar,.trial-on .spread .bar{gap:6px;font-size:12px}
+ .spread .bar button,.trial-on .spread .bar button{padding-inline:8px}
+ .spread .bar .enlarge{padding-inline:4px}
+ .proof-tools .choices button,.binder button{padding-inline:8px}
+ .proof-tools .binder{gap:5px}
+ .binder input{width:70px}
+ .manual .actions{gap:9px}
+}
+@media screen and (max-width:400px){
+ .spread .bar button,.trial-on .spread .bar button{padding-inline:7px}
+ .spread .bar .enlarge svg{display:none}
+ .proof-tools .choices button,.binder button{padding-inline:6px}
+ .binder input{width:55px}
+ .proof-tools .binder{gap:3px}
+ .proof-value{font-size:11px}
+ .spread .bar .reveal{padding-inline:6px!important}
+ .manual .brand svg{display:none}
+}
+@media screen and (max-width:359px){
+ .spread .bar .save-sheet{margin-left:auto}
+ .spreads .brand svg,.manual .actions a[href="../index.html#dialogue-angles"]{display:none}
+}
+@media print{
+ .save-sheet{display:none}
+ .spread figure img{max-height:72mm}
+ .spread .credits{line-height:1.52}
+}
+
+/* 独立专题按横向纸张打印，整本手册沿用竖向规格。 */
+@page facing{size:A4 landscape;margin:0}
+@media print{
+ html:has(body.spreads),body.spreads{width:297mm;page:facing}
+ .spreads section,.spreads section+section{page:facing;width:297mm;height:209.5mm;padding:7.5mm 12mm 6.8mm}
+ .spreads .running,.spreads .folio{font-size:8pt;line-height:1.2}
+ .spreads .running{padding-bottom:1.6mm}
+ .spreads .folio{padding-top:1.3mm}
+ .spreads h2{margin:2.3mm 0 2mm;font-size:17pt;line-height:1.22}
+ .spreads .spread .text{font-size:10.2pt;line-height:1.53}
+ .spreads .spread .lesson{columns:2;column-gap:10mm;column-rule:1px solid #ddd7cc}
+ .spreads .spread .lesson p:first-child{font-size:10.4pt;line-height:1.54}
+ .spreads .spread .lesson h3{margin:2mm 0 1.5mm;font-size:11.6pt;break-after:avoid}
+ .spreads .spread .lesson p,.spreads .spread .lesson ol{margin:0 0 2mm}
+ .spreads .spread .lesson li+li{margin-top:.9mm}
+ .spreads .spread .lesson li,.spreads .spread .lesson p{break-inside:avoid}
+ .spreads .spread .lesson blockquote{padding:1.4mm 2.5mm;margin:2mm 0;break-inside:avoid}
+ .spreads .spread .lesson blockquote p{margin:0;font-size:10pt;line-height:1.5}
+ .spreads .spread .lesson .credits{font-size:8.3pt;line-height:1.5;padding:1.45mm 0 0;margin:1.8mm 0 0;break-inside:avoid}
+ .spreads .spread figure{margin-bottom:2.5mm}
+ .spreads .spread figure .sheet img{max-height:96mm}
+}
+
+</style>
+</head>
+<body id="notes" class="topic spreads">
+<a href="#book" class="skip">跳到正文</a>
+<header class="mast">
+  <div class="top">
+    <a class="brand" href="#notes" aria-label="手册开头">
+      <svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="#272720" stroke-width="2.2">
+        <path fill="#ffe293" d="M2 2h14v15H2z"/><path fill="white" d="M20 2h18v15H20zM2 21h36v17H2z"/>
+        <path d="M8 34l13-8 3 3 8-5" stroke-linejoin="bevel"/>
+      </svg>
+      <h1>漫画跨页编排</h1>
+    </a>
+    <div class="actions">
+      <button type="button" class="trial" aria-pressed="false" hidden>先试读</button><a href="index.html">手册</a><a href="README.md#spread-separation" class="hide">Markdown</a>
+      <button type="button" class="print"><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 6V2h10v4M5 14H2V6h16v8h-3M5 11h10v7H5zM14 8.5h2"/></svg>打印</button>
+    </div>
+  </div>
+  <label class="mobile"><span>目录</span><select aria-label="选择章节"><option value="spread-separation">01　两页横线对齐，怎样防止提前串到左页</option><option value="spread-handoff">02　右页读到末格，拿什么接住下一眼</option><option value="spread-emphasis">03　两页都想画大，先决定要留下哪一幅</option><option value="spread-binding">04　一幅画横跨两页，哪一小块不能丢</option></select></label>
+  <div class="progress" aria-hidden="true"></div>
+</header>
+<div class="book">
+  <aside>
+    <div class="eyebrow">两页一起看</div>
+    <nav aria-label="手册目录"><a href="#spread-separation"><em>01</em><span>两页横线对齐，怎样防止提前串到左页</span></a>
+<a href="#spread-handoff"><em>02</em><span>右页读到末格，拿什么接住下一眼</span></a>
+<a href="#spread-emphasis"><em>03</em><span>两页都想画大，先决定要留下哪一幅</span></a>
+<a href="#spread-binding"><em>04</em><span>一幅画横跨两页，哪一小块不能丢</span></a></nav>
+    <div class="more"><a href="../index.html#spread-separation">配套图册</a><a href="README.md#spread-separation">手册原文</a></div>
+  </aside>
+  <main id="book"><section id="spread-separation" aria-labelledby="t-spread-separation" class="pair spread" data-story="倒数" data-question="读完「三」，你接着看见了什么？"><div class="running"><strong>漫画跨页编排</strong><span>分镜与画格设计</span></div><h2 id="t-spread-separation"><em>01</em><span class="regular">两页横线对齐，怎样防止提前串到左页</span></h2><div class="text"><figure data-axis="x" data-count="2" style="--ratio:3328/1228"><a class="view" href="../%E6%97%A0%E6%B3%A8%E9%87%8A%E5%8E%9F%E5%9B%BE/103%20%E8%AE%A9%E4%B8%A4%E9%A1%B5%E5%90%84%E8%87%AA%E6%88%90%E7%BB%84.png" aria-label="放大对比图" title="放大对比图"><span class="sheet"><img src="../%E6%97%A0%E6%B3%A8%E9%87%8A%E5%8E%9F%E5%9B%BE/103%20%E8%AE%A9%E4%B8%A4%E9%A1%B5%E5%90%84%E8%87%AA%E6%88%90%E7%BB%84.png" width="3328" height="1228" alt="右起阅读。两版右页从上到下是三、二、一，左页依次点火、扬烟、留下航迹。A 中央比上下格距窄，B 中央留白较宽。"></span></a><div class="bar"><div class="modes" role="group" aria-label="切换图版"><button type="button" data-part="0" aria-pressed="true" title="对照"><span>对照</span><span class="long"></span></button><button type="button" data-part="1" aria-pressed="false" title="A 中间窄"><span>A</span><span class="long"> 中间窄</span></button><button type="button" data-part="2" aria-pressed="false" title="B 中间宽"><span>B</span><span class="long"> 中间宽</span></button></div><button type="button" class="enlarge"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6"/></svg> 放大</button></div></figure><p><strong>读到“三”时，下一眼落在“二”，还是已经点火了？</strong> 右起漫画通常先读完右页，再去左页。可当两页平贴在屏幕上，横线齐平、中间又比上下格距窄，六格也能看成三排。仰起的脸还在看左上方，恰好给了另一条路。</p>
+<p>A 和 B 用同样的画、字和格高。B 把两列分别往外挪，中间留出一条从头到底的空白。横线仍齐，倒数三格却更容易看成一组。<strong>分组要让读者在岔路出现前就看得出来。</strong></p>
+<h3>先看格框，再加回画和字</h3>
+<ol>
+<li><strong>画两张邮票大小的草图。</strong> 只留下格框，圈出必须连读的一段。若最像一组的是隔着中缝的两格，先比较中缝与页内格距。</li>
+<li><strong>只动一个地方。</strong> 试着拉开两页靠书脊一侧的留白。外侧没有余量时，可以只让一页的换排线高一点，别挤到裁切边。</li>
+<li><strong>把人脸和字放回去。</strong> 请人从头读，用手指出下一格。瞥见点火后仍读完倒数，和真的漏读“二、一”，是两个不同的问题。</li>
+</ol>
+<blockquote>
+<p><strong>不用把每条横线都错开。</strong> 纸书本来就有书沟。左右页明确分开时，等高的格子能稳住节拍。若想让两边互相比较，对齐还很有用。</p>
+</blockquote>
+<p><strong>换个场景</strong>　两页都画同一场考试。若右页交代作弊经过，左页才是老师发现，先把经过圈成一组。若要对照两名考生同时落笔的动作，就可以让两支笔停在相同的高度。</p>
+<p class="credits">图例 <a href="../index.html#spread-separation">103 让两页各自成组</a> · <a href="../index.html#staggered-rows">12 错列分格</a> · <a href="../index.html#double-spread">68 跨页格</a><br />
+参考 <a href="https://shincomi.shogakukan.co.jp/training/004.html" target="_blank" rel="noopener noreferrer" class="ref">小学馆「分格前篇」</a> · <a href="https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2013.00186/full" target="_blank" rel="noopener noreferrer" class="ref">Cohn 的空格排序实验</a></p>
+</div><div class="folio"><span>两页横线对齐，怎样防止提前串到左页</span><b>01</b></div></section>
+<section id="spread-handoff" aria-labelledby="t-spread-handoff" class="pair spread" data-story="渡口" data-question="汽笛响起后，下一格里有什么？"><div class="running"><strong>漫画跨页编排</strong><span>分镜与画格设计</span></div><h2 id="t-spread-handoff"><em>02</em><span class="regular">右页读到末格，拿什么接住下一眼</span></h2><div class="text"><figure data-axis="x" data-count="2" style="--ratio:3328/1228"><a class="view" href="../%E6%97%A0%E6%B3%A8%E9%87%8A%E5%8E%9F%E5%9B%BE/104%20%E4%BB%8E%E5%8F%B3%E9%A1%B5%E6%9C%AB%E6%A0%BC%E6%8E%A5%E5%88%B0%E5%B7%A6%E9%A1%B5%E9%A6%96%E6%A0%BC.png" aria-label="放大对比图" title="放大对比图"><span class="sheet"><img src="../%E6%97%A0%E6%B3%A8%E9%87%8A%E5%8E%9F%E5%9B%BE/104%20%E4%BB%8E%E5%8F%B3%E9%A1%B5%E6%9C%AB%E6%A0%BC%E6%8E%A5%E5%88%B0%E5%B7%A6%E9%A1%B5%E9%A6%96%E6%A0%BC.png" width="3328" height="1228" alt="右起。A 在右页的汽笛和左页的渡船之间隔了一格海鸥，B 让汽笛紧接渡船。左页的船和等船人完全相同。"></span></a><div class="bar"><div class="modes" role="group" aria-label="切换图版"><button type="button" data-part="0" aria-pressed="true" title="对照"><span>对照</span><span class="long"></span></button><button type="button" data-part="1" aria-pressed="false" title="A 先响笛"><span>A</span><span class="long"> 先响笛</span></button><button type="button" data-part="2" aria-pressed="false" title="B 后响笛"><span>B</span><span class="long"> 后响笛</span></button></div><button type="button" class="enlarge"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6"/></svg> 放大</button></div></figure><p><strong>汽笛响后，是立刻见船，还是先看海鸥飞过？</strong> A 留出海鸥这一拍，像站在岸上等船靠近。B 让声音落在右页末格，视线从靠中缝的下角移到左页上方，找到的正是发声的船。</p>
+<p>右起漫画摊开时，可以特别看四处。<strong>右页右上引人入场，右页左下留下一个念头，左页右上接住它，左页左下决定带什么去翻页。</strong> 这是和月伸宏谈到的一种创作办法。遇到整页大格，按实际的起笔和收尾找这几处即可。</p>
+<h3>两格单独拿出来读</h3>
+<ol>
+<li><strong>用半句话试接。</strong> 右页末格是“是谁在敲”，左页一开始就该给一张脸、一片衣角，或一个能改变这个问题的线索。</li>
+<li><strong>决定等多久。</strong> 想利落，让原因和结果隔着中缝相接。想让读者陪人物等，把风吹窗帘、钟摆走动等有时间感的画面留在两者之间。</li>
+<li><strong>把两页一起露出来。</strong> 如果提前认出左页的东西会毁掉笑点，就另选一个真正需要翻纸的位置。</li>
+</ol>
+<blockquote>
+<p><strong>越过中缝只能争取停顿，遮不住答案。</strong> 有人打开书先扫整幅，有人逐格读。给两种读法都留一条能理解故事的路。</p>
+</blockquote>
+<p><strong>换个场景</strong>　右页末格让守门员望向裁判，左页首格举旗。若要拖长判罚前的几秒，可以让观众屏住呼吸占掉一格。若整段都在猜旗到底举不举，就把旗留在下一次翻页之后。</p>
+<p class="credits">图例 <a href="../index.html#spread-handoff">104 从右页末格接到左页首格</a> · <a href="../index.html#environment-cutaway">27 空镜头</a> · <a href="../index.html#page-turn-hook">33 翻页悬念</a><br />
+参考 <a href="https://jumpsq.shueisha.co.jp/contents/manganogokui7/interview4.html" target="_blank" rel="noopener noreferrer" class="ref">《Jump SQ.》和月伸宏谈对页四角</a> · <a href="https://tuhat.helsinki.fi/ws/portalfiles/portal/116928947/2018_6_26_ImageText.pdf" target="_blank" rel="noopener noreferrer" class="ref">两页阅读的眼动研究</a></p>
+</div><div class="folio"><span>右页读到末格，拿什么接住下一眼</span><b>02</b></div></section>
+<section id="spread-emphasis" aria-labelledby="t-spread-emphasis" class="pair spread" data-story="头顶的影子" data-question="合上书，你更记得谁的轮廓？"><div class="running"><strong>漫画跨页编排</strong><span>分镜与画格设计</span></div><h2 id="t-spread-emphasis"><em>03</em><span class="regular">两页都想画大，先决定要留下哪一幅</span></h2><div class="text"><figure data-axis="x" data-count="2" style="--ratio:3328/1228"><a class="view" href="../%E6%97%A0%E6%B3%A8%E9%87%8A%E5%8E%9F%E5%9B%BE/105%20%E5%AF%B9%E9%A1%B5%E5%A4%A7%E6%A0%BC%E7%9A%84%E4%B8%BB%E6%AC%A1.png" aria-label="放大对比图" title="放大对比图"><span class="sheet"><img src="../%E6%97%A0%E6%B3%A8%E9%87%8A%E5%8E%9F%E5%9B%BE/105%20%E5%AF%B9%E9%A1%B5%E5%A4%A7%E6%A0%BC%E7%9A%84%E4%B8%BB%E6%AC%A1.png" width="3328" height="1228" alt="右页男孩抬头，左页一条蝠鲼从上方游过。A 两幅一样大，B 保留同一张蝠鲼和同一个男孩，只缩小右页人像。"></span></a><div class="bar"><div class="modes" role="group" aria-label="切换图版"><button type="button" data-part="0" aria-pressed="true" title="对照"><span>对照</span><span class="long"></span></button><button type="button" data-part="1" aria-pressed="false" title="A 两格等大"><span>A</span><span class="long"> 两格等大</span></button><button type="button" data-part="2" aria-pressed="false" title="B 缩小人像"><span>B</span><span class="long"> 缩小人像</span></button></div><button type="button" class="enlarge"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6"/></svg> 放大</button></div></figure><p><strong>同样一条蝠鲼，为什么在 B 里显得更大？</strong> 左页的黑影一毫米也没变。A 里，亮脸对着黑影，眼睛有理由在两页之间来回，读起来像一次相遇。B 缩小了右页的脸，空白把人围在中间。能和黑影相比的东西小了，画面就更容易让人想到它的庞大。</p>
+<h3>给两页合在一起定主次</h3>
+<ol>
+<li><strong>给这一刻写个短标题。</strong> “他们第一次相见”和“那么大的东西从头顶游过”需要的画面分量不同。前者要看清双方，后者只需知道有人仰头。</li>
+<li><strong>先固定最重要的格子。</strong> 一页已经画满，仍嫌不够大，就拿旁边一格试。把陪衬缩小一级，暂时把省下的地方空着。</li>
+<li><strong>缩到书店样张大小。</strong> 看看男孩的眼神还读不读得出，再看最抢眼的黑块或大白气泡落在哪边。若反应已经看不清，先把它放回来一点。</li>
+</ol>
+<p>古舘春一谈到，起分镜时会试着把大小格的差距拉开。<strong>比较时应连邻页一起看。</strong> 一张独立看很克制的黑底脸，和旁边浅色的全景放在一起，反而可能最显眼。</p>
+<blockquote>
+<p><strong>两张大格平分两页也有用。</strong> 对决、镜像、久别重逢都能靠均衡制造张力。把其中一方压得很小，关系也会跟着变。</p>
+</blockquote>
+<p><strong>换个场景</strong>　山脚的孩子第一次望见城墙，可以把仰头的反应压小。兄妹隔着城墙同时抬头望月，两张同样大的脸更能让人想到他们在做同一件事。</p>
+<p class="credits">图例 <a href="../index.html#spread-emphasis">105 对页大格的主次</a> · <a href="../index.html#emphasis">01 主格</a> · <a href="../index.html#reaction-first">101 反应与揭示</a><br />
+参考 <a href="https://www.jump-mangasho.com/interview/furudate-sensei-vol5/" target="_blank" rel="noopener noreferrer" class="ref">古舘春一谈大格和小格</a> · <a href="https://shincomi.shogakukan.co.jp/training/004.html" target="_blank" rel="noopener noreferrer" class="ref">小学馆「分格前篇」</a></p>
+</div><div class="folio"><span>两页都想画大，先决定要留下哪一幅</span><b>03</b></div></section>
+<section id="spread-binding" aria-labelledby="t-spread-binding" class="pair spread" data-story="雪原" data-question="如果遮住正中一条，你还能找到他吗？"><div class="running"><strong>漫画跨页编排</strong><span>分镜与画格设计</span></div><h2 id="t-spread-binding"><em>04</em><span class="regular">一幅画横跨两页，哪一小块不能丢</span></h2><div class="text"><figure data-axis="x" data-count="2" style="--ratio:3328/1228"><a class="view" href="../%E6%97%A0%E6%B3%A8%E9%87%8A%E5%8E%9F%E5%9B%BE/106%20%E8%B7%A8%E9%A1%B5%E4%B8%BB%E8%A7%92%E9%81%BF%E5%BC%80%E8%A3%85%E8%AE%A2%E7%BA%BF.png" aria-label="放大对比图" title="放大对比图"><span class="sheet"><img src="../%E6%97%A0%E6%B3%A8%E9%87%8A%E5%8E%9F%E5%9B%BE/106%20%E8%B7%A8%E9%A1%B5%E4%B8%BB%E8%A7%92%E9%81%BF%E5%BC%80%E8%A3%85%E8%AE%A2%E7%BA%BF.png" width="3328" height="1228" alt="同倍率的雪原远景。A 的小人正好压在中缝上，B 平移画幅，让小人完整地留在左页。两版的画外话都在右上。"></span></a><div class="bar"><div class="modes" role="group" aria-label="切换图版"><button type="button" data-part="0" aria-pressed="true" title="对照"><span>对照</span><span class="long"></span></button><button type="button" data-part="1" aria-pressed="false" title="A 人物居中"><span>A</span><span class="long"> 人物居中</span></button><button type="button" data-part="2" aria-pressed="false" title="B 人物偏左"><span>B</span><span class="long"> 人物偏左</span></button></div><button type="button" class="enlarge"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6"/></svg> 放大</button></div></figure><p><strong>把一条窄纸压在正中，再读“在那儿”。</strong> A 里山还在，雪原也还在，偏偏话里指的那个人不见了。B 用同样的倍率横移取景范围，人物留在左页，山脊过中线。少看一点山，读者仍能完成这次寻找。</p>
+<h3>先保护改变剧情的那一小块</h3>
+<ol>
+<li><strong>圈出最小的证据。</strong> 两人伸手相救，真正要看清的可能只是指尖之间那一点白。跨页丢了它，没够到也会像握住了。</li>
+<li><strong>在草稿上画一条有宽度的带。</strong> 让水面、衣摆、墙面等可连起来的部分穿过。人眼、气泡里的否定词、决定接触的手指尽量完整留在一侧。</li>
+<li><strong>对照真实书样。</strong> 骑马订通常摊得更开，折线仍可能穿脸。胶装内侧有粘合和弯曲，厚度、用纸和翻开程度也会影响可见范围。按目标尺寸输出，合拢一点再试。</li>
+</ol>
+<blockquote>
+<p><strong>外沿出血解决裁切，内侧留量保护阅读。</strong> ねこのしっぽ 对自家胶装给出从装订侧向外至少留 10 毫米的建议。换印厂或书型就查对应模板。网页的灰带只供试遮，不换算成印刷尺寸。</p>
+</blockquote>
+<p><strong>换个场景</strong>　大桥从右页一直伸到左页，信号灯只有指甲尖大。想保留正中对称的桥洞，可以把灯画在一侧桥头。灯必须居中时，先用独立小格交代它已经亮了。</p>
+<p class="credits">图例 <a href="../index.html#spread-binding">106 跨页主角避开装订线</a> · <a href="../index.html#double-spread">68 跨页格</a> · <a href="../index.html#silhouette-staging">55 剪影</a><br />
+参考 <a href="https://www.shippo.co.jp/neko/faq_2.shtml" target="_blank" rel="noopener noreferrer" class="ref">ねこのしっぽ 装订说明</a> · <a href="https://sungroup.co.jp/faq/26/" target="_blank" rel="noopener noreferrer" class="ref">サングループ 内页说明</a></p>
+</div><div class="folio"><span>一幅画横跨两页，哪一小块不能丢</span><b>04</b></div></section></main>
+</div>
+<dialog aria-label="放大对比图">
+  <header><strong></strong><button class="restore" type="button">原始大小</button><button type="button" class="close" aria-label="关闭大图">×</button></header>
+  <div class="zoom" tabindex="0"><img alt=""></div>
+</dialog>
+<script>
+const one=(q,p=document)=>p.querySelector(q)
+const all=(q,p=document)=>[...p.querySelectorAll(q)]
+const dialog=one('dialog'), screenImg=one('.zoom img'), zoom=one('.zoom')
+const links=all('nav a'), units=all('main section'), select=one('select')
+one('.print').onclick=()=>window.print()
+select.onchange=()=>{location.hash=select.value}
+let active=-1,pending=false
+function mark(){
+  pending=false
+  const y=one('.mast').offsetHeight+Math.min(140,innerHeight*.2)
+  const max=document.documentElement.scrollHeight-innerHeight
+  const ratio=max>0?Math.max(0,Math.min(scrollY/max,1)):1
+  one('.progress').style.width=(ratio*100)+'%'
+  let i=0
+  for(const [j,sec] of units.entries())if(sec.getBoundingClientRect().top<=y)i=j
+  if(max>0&&max-scrollY<3)i=units.length-1
+  if(i!==active){
+    if(active!==-1)links[active].removeAttribute('aria-current')
+    links[i].setAttribute('aria-current','location')
+    select.value=units[i].id
+    const menu=one('aside'), item=links[i]
+    if(menu.clientHeight>0 && (item.offsetTop<menu.scrollTop || item.offsetTop+item.offsetHeight>menu.scrollTop+menu.clientHeight)){
+      menu.scrollTop=item.offsetTop-Math.max(0,menu.clientHeight/2)
+    }
+    active=i
+  }
+}
+function schedule(){if(!pending){pending=true;requestAnimationFrame(mark)}}
+addEventListener('scroll',schedule,{passive:true})
+addEventListener('resize',schedule)
+addEventListener('pageshow',schedule)
+mark()
+function actual(full){
+  zoom.classList.toggle('actual',full)
+  one('.restore').textContent=full?'适应窗口':'原始大小'
+  zoom.scrollTop=0;zoom.scrollLeft=0
+}
+one('.close').onclick=()=>dialog.close()
+dialog.addEventListener('close',()=>{screenImg.removeAttribute('src')})
+let preview=null
+const tile=document.createElement('div')
+zoom.append(tile);tile.append(screenImg)
+function setPreview(){
+  if(!preview)return
+  if (preview.fig.proof) return preview.fig.proof.enlarged(preview.index)
+  const f=preview.fig, img=one('img',f)
+  const n=Number(f.dataset.count),part=preview.index
+  const x=part&&f.dataset.axis==='x'?n:1, y=part&&f.dataset.axis==='y'?n:1
+  const w=Number(img.getAttribute('width'))/x,h=Number(img.getAttribute('height'))/y
+  const scale=zoom.classList.contains('actual')?1:Math.min((zoom.clientWidth-21)/w,(zoom.clientHeight-21)/h,1)
+  tile.style.cssText='overflow:hidden;position:relative;flex:none;margin:auto;width:'+w*scale+'px;height:'+h*scale+'px'
+  screenImg.style.cssText='position:absolute;display:block;max-width:none;max-height:none;top:0;left:0;width:'+(x*100)+'%;height:auto;transform:translate('+(x>1?-(part-1)*100/x:0)+'%,'+(y>1?-(part-1)*100/y:0)+'%)'
+  const s=f.closest('section'),heading=one('h2',s)
+  one('dialog strong').textContent=one('em',heading).textContent+'　'+(document.body.classList.contains('trial-on')?s.dataset.story:one('.regular',heading).textContent)
+  all('button',one('.dialog-modes')).forEach((el,i)=>el.setAttribute('aria-pressed',String(i===part)))
+}
+const switchSize=()=>{actual(!zoom.classList.contains('actual'));setPreview()}
+one('.restore').onclick=zoom.onclick=switchSize
+const opts=document.createElement('div')
+opts.className='dialog-modes'
+one('dialog header').after(opts)
+dialog.addEventListener('close',()=>{preview=null})
+function enlarge(figure,index){
+  const pic=one('img',figure)
+  screenImg.src=pic.src;screenImg.alt=pic.alt
+  preview={fig:figure,index}
+  opts.replaceChildren()
+  all('.modes button',figure).forEach((btn,i)=>{
+    const copy=document.createElement('button')
+    copy.textContent=btn.title;copy.type='button'
+    copy.onclick=()=>{preview.index=i;actual(false);setPreview()}
+    opts.append(copy)
+  })
+  actual(false);dialog.showModal();setPreview();one('.close').focus()
+}
+dialog.addEventListener('keydown',e=>{
+  if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&preview&&!zoom.classList.contains('actual')&&opts.children.length){
+    const keys=opts.children.length
+    opts.children[(preview.index+(e.key==='ArrowLeft'?-1:1)+keys)%keys].click()
+    e.preventDefault()
+  }
+})
+addEventListener('resize',setPreview)
+const chooseVersion=new WeakMap()
+all('figure').forEach(f=>{
+  const buttons=all('.modes button',f)
+  const img=one('img',f),sheet=one('.sheet',f),n=Number(f.dataset.count)
+  let chosen=0
+  const choose=part=>{
+    const x=part&&f.dataset.axis==='x'?n:1,y=part&&f.dataset.axis==='y'?n:1
+    const w=Number(img.getAttribute('width')),h=Number(img.getAttribute('height'))
+    buttons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===part)))
+    f.classList.toggle('focus-x',x>1)
+    f.classList.toggle('focus-y',y>1)
+    sheet.style.aspectRatio=(w/x)+' / '+(h/y)
+    img.style.width=(100*x)+'%'
+    img.style.transform='translate('+(x>1?-(part-1)*100/x:0)+'%,'+(y>1?-(part-1)*100/y:0)+'%)'
+    chosen=part
+    if (f.proof) f.proof.select(part)
+    schedule()
+  }
+  chooseVersion.set(f,choose)
+  buttons.forEach((button,i)=>button.onclick=()=>{choose(i)
+    const r=one('.bar',f).getBoundingClientRect()
+    if(r.bottom>innerHeight-3 || r.top<one('.mast').offsetHeight)f.scrollIntoView({block:'start'})
+  })
+  one('.enlarge',f).onclick=()=>enlarge(f,chosen)
+  one('.view',f).onclick=e=>{
+    if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+    e.preventDefault();enlarge(f,chosen)
+  }
+})
+// 双页分镜的原图为等宽的 A、B 两版，每版正中是装订线。
+// 复用原始图像的像素坐标。切换单页和灰带时只改变可视范围。
+const makeElement=(tag,cls='',label='')=>{
+  const el=document.createElement(tag)
+  if(cls)el.className=cls
+  if(label)el.textContent=label
+  return el
+}
+function choices(title,names,onSelect){
+  const box=makeElement('div','choices')
+  box.setAttribute('role','group')
+  box.setAttribute('aria-label',title)
+  names.forEach((name,i)=>{
+    const btn=makeElement('button','',name)
+    btn.type='button'
+    btn.setAttribute('aria-pressed',String(i===0))
+    btn.onclick=()=>{
+      Array.from(box.children).forEach((item,j)=>item.setAttribute('aria-pressed',String(i===j)))
+      onSelect(i)
+    }
+    box.append(btn)
+  })
+  return box
+}
+const narrowProof=matchMedia('(max-width: 650px)')
+const wideProof=matchMedia('(min-width: 921px)')
+function setupSpread(f){
+  const s=f.closest('section'), a=one('.view',f), orig=one('.sheet img',a)
+  const width=Number(orig.getAttribute('width'))/2, height=Number(orig.getAttribute('height'))
+  const bar=one('.bar',f), tools=makeElement('div','proof-tools')
+  const area=makeElement('span','proof-desk')
+  const trialTitle=()=>document.body.classList.contains('trial-on')?s.dataset.story:one('.regular',s).textContent
+  let version=0, side=0, cover=0
+  const sideLabel=['摊开','右页','左页']
+  const pages=choices(s.dataset.story+'显示范围',sideLabel,i=>{
+    side=i
+    draw()
+  })
+  pages.classList.add('page-choices')
+  const binder=makeElement('div','binder')
+  const input=makeElement('input')
+  input.type='range';input.min='0';input.max='10';input.step='0.5';input.value='0'
+  input.id='mask-'+s.id
+  input.setAttribute('aria-label','遮挡宽度，占展开全宽的百分比，仅作模拟')
+  const value=makeElement('output','proof-value','0%')
+  value.setAttribute('for',input.id)
+  const mask=makeElement('button','mask','模拟中缝')
+  mask.type='button';mask.setAttribute('aria-pressed','false')
+  mask.title='遮住展开宽度的一部分，仅供试读。再点一次还原'
+  function showCover(number){
+    cover=number
+    mask.setAttribute('aria-pressed',String(cover>0))
+    input.value=String(cover);value.value=cover+'%'
+    input.setAttribute('aria-valuetext','占整幅宽度的 '+cover+'%')
+    area.style.setProperty('--strip',cover+'%')
+  }
+  mask.onclick=()=>showCover(cover?0:5)
+  input.oninput=()=>showCover(Number(input.value))
+  binder.append(mask,input,value)
+  tools.append(pages,binder)
+  f.insertBefore(tools,a)
+  if(s.id==='spread-binding'){
+    const note=makeElement('small','mask-note','试遮宽度按整幅计算，只模拟遮挡。印刷尺寸以承印方模板为准。')
+    tools.after(note)
+  }
+  a.append(area)
+  a.classList.add('has-proof')
+  const save=makeElement('a','save-sheet','保存对比图')
+  save.href=orig.src
+  save.download=s.dataset.story+'-对比页.png'
+  bar.append(save)
+  ;[0,1].forEach(i=>{
+    const holder=makeElement('span','proof-window')
+    const copy=orig.cloneNode(false)
+    copy.alt=''
+    copy.removeAttribute('width');copy.removeAttribute('height')
+    const blind=makeElement('span','proof-blind')
+    holder.setAttribute('data-version','AB'[i])
+    holder.setAttribute('aria-hidden','true')
+    holder.append(copy,blind)
+    area.append(holder)
+  })
+  function geometry(part,stacked){
+    const w=side?width/2:width, count=part?1:2
+    return {w:w*(stacked?1:count), h:height*(stacked?count:1)}
+  }
+  function paint(desk,part,stacked){
+    desk.dataset.side=String(side)
+    desk.classList.toggle('stack',stacked)
+    desk.style.setProperty('--strip',cover+'%')
+    const g=geometry(part,stacked)
+    desk.style.aspectRatio=g.w+' / '+g.h
+    Array.from(desk.children).forEach((holder,i)=>{
+      holder.hidden=Boolean(part&&i!==part-1)
+      const image=holder.firstElementChild
+      image.style.width=side?'400%':'200%'
+      image.style.transform='translateX(-'+(i*50+(side===1?25:0))+'%)'
+    })
+    return g
+  }
+  const nameOf=part=>(part?'AB'[part-1]+' 版':'A、B 对照')+' · '+sideLabel[side]
+  function draw(){
+    const g=paint(area,version,!version&&!side&&narrowProof.matches)
+    const available=wideProof.matches?'clamp(380px, 100svh - 290px, 770px)':'clamp(380px, 100svh - 312px, 740px)'
+    a.style.setProperty('--limit','min(100%, calc('+available+' * '+g.w/g.h+'))')
+    if(narrowProof.matches&&!side)a.style.setProperty('--limit','100%')
+    a.setAttribute('aria-label','放大'+s.dataset.story+'，'+nameOf(version))
+    schedule()
+  }
+  f.proof={
+    select(part){version=part;draw()},
+    enlarged(part){
+      let desk=one('.proof-desk',tile)
+      if(!desk){
+        desk=area.cloneNode(true)
+        tile.append(desk)
+      }
+      tile.classList.add('proof-zoom')
+      const g=paint(desk,part,!part&&!side&&narrowProof.matches)
+      const scale=zoom.classList.contains('actual')?1:Math.min((zoom.clientWidth-22)/g.w,(zoom.clientHeight-22)/g.h,1)
+      tile.style.cssText='position:relative;flex:none;margin:auto;width:'+g.w*scale+'px;height:'+g.h*scale+'px'
+      one('dialog strong').textContent=trialTitle()+' · '+sideLabel[side]+(cover?' · 遮挡 '+cover+'%':'')
+      Array.from(opts.children).forEach((el,i)=>el.setAttribute('aria-pressed',String(i===part)))
+    }
+  }
+  narrowProof.addEventListener('change',draw)
+  wideProof.addEventListener('change',draw)
+  showCover(0);draw()
+}
+all('.spread figure').forEach(setupSpread)
+dialog.addEventListener('close',()=>{
+  tile.classList.remove('proof-zoom')
+  one('.proof-desk',tile)?.remove()
+})
+
+// 试读只替换屏幕上的提示，不改插图和印刷版。翻阅其他章节时仍可单独打开讲解。
+const trial=one('.trial')
+if(trial){
+  const lessons=units.filter(s=>s.classList.contains('pair')).map(s=>{
+    const i=units.indexOf(s),link=one('span',links[i]),opt=select.options[i],h=one('h2',s)
+    const label=link.textContent,option=opt.textContent
+    const prompt=document.createElement('span'),question=document.createElement('small')
+    prompt.className='test-text'
+    question.textContent=s.dataset.question
+    prompt.append(s.dataset.story,question);h.append(prompt)
+    const panel=one('.bar',s), answer=document.createElement('button')
+    answer.type='button';answer.className='reveal';answer.textContent='看讲解'
+    const group=document.createElement('div')
+    group.className='lesson';group.id='lesson-'+s.id
+    const area=one('.text',s)
+    const first=one('figure',s)
+    while(first.nextSibling)group.append(first.nextSibling)
+    area.append(group)
+    answer.setAttribute('aria-controls',group.id)
+    panel.insertBefore(answer,one('.enlarge',panel))
+    function reveal(show){
+      s.classList.toggle('reading',show)
+      answer.setAttribute('aria-expanded',String(show))
+      answer.textContent=show?'收起讲解':'看讲解'
+    }
+    answer.onclick=()=>{
+      const open=!s.classList.contains('reading')
+      reveal(open)
+      if(open)chooseVersion.get(first)(0)
+      if(open && panel.getBoundingClientRect().bottom>innerHeight*.6)panel.scrollIntoView({block:'start'})
+      if(!open && h.getBoundingClientRect().top<one('.mast').offsetHeight)s.scrollIntoView({block:'start'})
+      schedule()
+    }
+    const modes=all('.modes button',s)
+    let previous=0
+    modes.forEach(btn=>btn.dataset.caption=btn.title)
+    return on=>{
+      link.textContent=on?s.dataset.story:label
+      opt.textContent=on?one('em',h).textContent+'　'+s.dataset.story:option
+      modes.forEach((btn,j)=>btn.title=on&&j?String.fromCharCode(64+j)+' 版':btn.dataset.caption)
+      if(on){
+        previous=Number(one('.modes button[aria-pressed=true]',s).dataset.part)
+        chooseVersion.get(first)(1)
+      }else{
+        chooseVersion.get(first)(previous)
+      }
+      reveal(!on)
+    }
+  })
+  function setReading(enabled,restore){
+    trial.setAttribute('aria-pressed',String(enabled))
+    trial.textContent=enabled?'退出试读':'先试读'
+    document.body.classList.toggle('trial-on',enabled)
+    lessons.forEach(fn=>fn(enabled))
+    if(restore)restore.scrollIntoView({block:'start'})
+    schedule()
+  }
+  trial.hidden=false
+  trial.onclick=()=>setReading(trial.getAttribute('aria-pressed')!=='true',units[Math.max(0,active)])
+  setReading(new URLSearchParams(location.search).has('try'),null)
+}
+
+</script>
+</body>
+</html>

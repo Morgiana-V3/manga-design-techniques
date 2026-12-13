@@ -13,6 +13,8 @@
 - `无注释原图/`：完整画页原图。单镜头默认保存 NovelAI V5 返回的原始 PNG（含内嵌元数据）；拼版案例保存核准后的完整拼版。
 - `简体注释图/`：同编号、同名的 PNG。保留原图像素，在下方的白底注释区只列技法名和三类常用场景。构图、画法和案例对照留在网页折叠区。
 - `制作用源图/<案例id>/`：可重建多镜头拼版案例（如 `#60/#61/#67/#72`）的原生单镜回图，供 `tools/validate.py` 核对 SHA-256、提示词与逐像素重建。
+- `docs/` 存放通用分镜技巧手册。从 [docs/README.md](docs/README.md) 可直接读到全文。附图优先引用正式图册，只有便于并排检查的补充图才另存 `docs/images/`。
+- `docs/README.md` 是手册的唯一 Markdown 原文。`tools/build_notes.py` 从中生成离线手册和三个专题。图册的“读技法手册”通过稳定的案例 id 跳转。
 - `tools/`：维护工具链：
   - `tools/catalog.py`：在 `index.html` 与临时 JSON 之间导出/导入目录。
   - `tools/annotate.py`：依据 HTML 或外部 JSON 目录生成 `简体注释图/`（支持 `--catalog` 与 `--update-size`）。复刻历史版带组合用法的底注时可加 `--legacy-methods`。
@@ -32,7 +34,7 @@
 本仓库不包含内置的生图客户端，图片可以由你接入本地生图工具/MCP、手动提供，或由用户自行生成后交由 Agent 完成整理、拼版、注释与入库。
 
 - **模式 A：主仓库标准模式（NovelAI Diffusion V5，默认）**
-  - 默认运行的 `tools/catalog.py import` 与 `tools/validate.py` 会**严格核验**单镜头 PNG 与拼版源图的 `Software == "NovelAI"`、`Source` 前缀为 `NovelAI Diffusion V5`，以及目录正负原词、种子与 PNG 内嵌 `Description`/`Comment` 逐字一致。
+  - 默认运行的 `tools/catalog.py import` 与 `tools/validate.py` 会**严格核验**单镜头 PNG 与仓库随附拼版源图的 `Software == "NovelAI"`、`Source` 前缀为 `NovelAI Diffusion V5`，以及目录正负原词、种子与 PNG 内嵌 `Description`/`Comment` 逐字一致。
   - 适用于向主仓库贡献或希望严格保持原画风与可复现校验的拓展。
 - **模式 B：Fork 自定义拓展模式（其他 AI 模型或手绘）**
   - 如果你 Fork 本仓库并用 Flux / SD / Midjourney / Gemini / 手绘来搭建自己的分镜图册，可在导入与校验时追加 `--allow-custom-source`：
@@ -44,7 +46,7 @@
 
 ## 3. 分类体系与基础风格模板
 
-### 现有 7 大分类
+### 现有分类
 新增案例时优先归入现有分类：
 1. `格框与版式`
 2. `景别与机位`
@@ -53,8 +55,10 @@
 5. `时空与蒙太奇`
 6. `对白与声音`
 7. `多人场面与密集分镜`
+8. `排线与光影`
+9. `调优方案`（同一段情节的原稿与改稿，或多种试排）
 
-> 若确需新增第 8 个分类，须同步在 `index.html` 的 `<style>` 中补充对应的 `[data-group="新分类名"] { --glyph: url("data:image/svg+xml,..."); }` 图标样式。
+> 若确需新增其他分类，须同步在 `index.html` 的 `<style>` 中补充对应的 `[data-group="新分类名"] { --glyph: url("data:image/svg+xml,..."); }` 图标样式。
 
 ### NovelAI V5 基准画风与角色提示词（模式 A 推荐沿用）
 
@@ -89,6 +93,7 @@ lowres, blurry, worst quality, very displeasing, jpeg artifacts, unfinished, ske
 1. **先查重与溯源**：检查现有目录中是否已有同类技法。若可以更清楚地回答同一个教学问题，优先修订旧条目并沿用原编号与 `id`；若立项新条目，须明确它与最接近旧例的可见差别。
 2. **外语与学术术语规范**：为已有学名或行业原词的技法立项时，记入 `originalTerm` 和可搜索的 `aliases`，并在 `originLabel` 标明出处类型（如 `日语原词`、`英语原词`、`研究原词`），在 `sources` 中附可访问的原始参考链接与它支持的具体判断（`claim`）。
 3. **写清范围边界**：若原词涵盖多种画法、本页只示范其中一种（例如变形替代格有多种形式，烟团只是其中一种），须在 `methods` 中明确说明。
+4. **选题重在可迁移的画法**。颤动线、脸部竖线等可以比较落笔位置、方向和疏密，观察动作或表情的变化。只需认出一个常见图标就能讲完的内容，留作场景细节，不单独立项。
 
 ### 4.2 生图前先定“可检验画面条件”
 写提示词之前，先列出能从成品图直接核对的硬条件。例如：
@@ -125,6 +130,26 @@ lowres, blurry, worst quality, very displeasing, jpeg artifacts, unfinished, ske
 
 ---
 
+### 4.5 调优方案与分镜技巧手册
+
+- 先保留原稿。一个具体问题对应一个条目，同一问题的几种改法放在一起。按 A、B、C 等顺序排列，各版内部注明读序。把保留条件和改动写清楚，例如固定台词和格框，只换第二格。替换的是单格时，复查其余格子是否一致。
+- 缩到整页检查上下、左右、斜向的近似构图，再摊开对页检查站位、视线与道具。需要读者发现某个小变化时，可以保留相似镜头。
+- 一节只解决一个能迁移到其他漫画的分镜问题。在 `docs/README.md` 内，每节先写 `<a id="案例id"></a>`，空一行，再用“## 两位序号　技法标题”起头，紧接对比图。先指出读者会看到什么、为什么产生这种阅读效果，再给能照着画的方案、应避免的误区和适用例外。用另一种情境或一个可操作的自检方法验证。具体版本、台词和格号仅供定位举例，正文不写单篇改稿记录。
+- 对比图优先使用图册原图。新增教学拼版时尽量只改要讲的变量，保持原画比例，核对人物方向、手部、道具、气泡与读序。比较的对象或故事不同，明确比较的条件。教学拼版只用于手册，正式图签继续遵守场景注释约定。
+- 每篇以相对链接标出图册原例和可核查的外部出处，区分教材观点与练习。手册目录根据分节锚点生成。通过 `tools/build_notes.py` 的 `STORIES`、`SPREADS`、`SCRIPTS` 分别维护格间叙事、跨页编排、剧本转分镜的顺序和试读题名。版名和问题取自图册。独立教学图可在 `FIGURES` 登记布局。
+- 跨页例页的左右两版应等宽，各自中央是装订线。`tools/spreads.js` 与 `tools/spreads.css` 提供逐页查看和模拟中缝。剧本案例在原图后用“**原剧本**”标注原段，`tools/script-reader.js` 根据各版读序和 `layout.dest` 逐格揭示或遮挡。
+- 修改手册后运行 `python tools/build_notes.py`，用 `--check` 核对同步状态。要导出带图、可独立分发的专题，使用 `python tools/export_topic.py script 剧本转分镜.html`，首个参数可取 `continuity`、`spreads` 或 `script`。
+- 调优案例的制作用源图和透明植字层保存在仓库外。`comparison.sourceStorage` 为 `local` 时，`sourceFile` 相对于备份根目录，并以 `制作用源图/<案例id>/` 开头。将无注释成图的 SHA-256 记入 `comparison.artSha256`。仅公开成图、图文说明和重建所需的文字记录。保留原版随附的源图。
+- 默认校验核对本机归档案例的成图哈希、注释图、分格位置、来源记录和章节。维护者另用 `python tools/validate.py --source-root "备份根目录"` 检查原生镜头的哈希、模型数据及拼版重建。缺少或损坏的备份会使该命令失败。
+- “调优方案”仍按 4.4 为每个画格保留原生镜头和整数裁切框，同图复用时共享同一路径。将标题、格线、气泡和文字排成同尺寸的透明 RGBA PNG，保存在本机备份中本例的制作用源图目录。不要在植字层内混入底画。对照图可标出版本名和格号，页底仍只加名称和三个场景。
+- 复原顺序见 `tools/validate.py` 的 `apply_comparison`。先按原生镜头重建 RGB 版面，再转灰阶，最后以透明度通道作为蒙版合入植字层。这样无需读者安装原排版字体即可核对印稿。普通案例沿用原流程。
+
+```python
+page = page.convert("L").convert("RGB")
+with Image.open(lettering["sourceFile"]) as ink:
+    page.paste(ink, (0, 0), ink.getchannel("A"))
+```
+
 ## 5. Catalog JSON 结构与模板
 
 ### 字段说明
@@ -144,6 +169,18 @@ lowres, blurry, worst quality, very displeasing, jpeg artifacts, unfinished, ske
 | `originalTerm` / `originLabel` | 否 | 文献/外语原词及其出处标签（如 `日语原词`、`英语原词`、`研究原词`） |
 | `methods` | 否 | 2～3 条可照着画的简体中文画法或组合用法说明（展示于网页折叠区） |
 | `sources` | 否 | 参考出处数组，每项含 `title`、`url`（`http://` 或 `https://`）、`claim`（该出处支持的具体判断） |
+
+### 调优方案附加字段
+
+仅在 `group` 为 `调优方案` 时登记 `comparison` 对象。可导出目录后检索 `dialogue-angles` 查看实例。
+
+| 字段 | 内容 |
+| --- | --- |
+| `question`、`summary` | 卡片提问与并排阅读时的观察提示 |
+| `doc` | `docs/README.md#案例id`，锚点应对应本例 |
+| `inset` | 可选的局部对照图。填写 `term`、`src`、`width`、`height` 及 `sourceSha256`。 |
+| `lettering` | 透明植字层的 `sourceFile` 和 `sourceSha256` |
+| `variants` | 至少两个版本，按版面顺序登记。每项含唯一名称 `label`、单版提示 `note` 和整图中的 `rect`。坐标与 `layout.dest` 同制，各版不重叠，每个画格完整落在一个版本内。 |
 
 ### 单镜头新增模板
 ```json
@@ -192,7 +229,7 @@ lowres, blurry, worst quality, very displeasing, jpeg artifacts, unfinished, ske
 
 ## 6. 标准更新流水线（CLI 闭环）
 
-依赖环境：Python 3.9+，`pip install -r requirements.txt`（Pillow）。Linux/macOS 如缺少中文字体，可将环境变量 `MANGA_FONT_DIR` 指向思源宋体 / Noto CJK SC 所在目录。
+依赖环境：Python 3.9+，`pip install -r requirements.txt`（Pillow，生成笔记阅读页另用 markdown-it-py）。Linux/macOS 如缺少中文字体，可将环境变量 `MANGA_FONT_DIR` 指向思源宋体 / Noto CJK SC 所在目录。
 
 按以下顺序在仓库根目录执行：
 
@@ -200,7 +237,7 @@ lowres, blurry, worst quality, very displeasing, jpeg artifacts, unfinished, ske
 # 1. 导出当前 HTML 目录到临时 JSON
 python tools/catalog.py export catalog.json
 
-# 2. 将无注释原图放入 无注释原图/（若是拼版，同时将原生回图放入 制作用源图/<id>/）
+# 2. 将无注释原图放入 无注释原图/（本机归档的调优方案见 4.5，其他拼版同时将原生回图放入 制作用源图/<id>/）
 #    并在 catalog.json 末尾追加新条目（width/height/notedWidth/notedHeight 可先填 0 占位）
 
 # 3. 依据 catalog.json 生成简体注释 PNG，并自动回填实际宽高到 catalog.json
@@ -218,6 +255,9 @@ python tools/validate.py
 
 # 7. 同步更新 README.md 图鉴（需要全部展开时追加 --expand-all）
 python tools/build_readme.py
+
+# 8. 新增或修订技法章节后，重建 Markdown 全文与图文阅读页
+python tools/build_notes.py
 ```
 
 > 替换已有定稿时，先在本地工作区保留旧图与旧词的可恢复副本，再同步更新原图、注释图、HTML 目录与 README。
@@ -232,3 +272,4 @@ python tools/build_readme.py
 3. 选两张卡片分别切换「原图 / 提示词」，确认状态相互独立；验证正负原词复制内容完整无截断；拼版案例验证下拉切换各镜头正常。
 4. 点击原图放大查看，确认离线状态下「打开原图」正常、关闭弹窗后回到原阅读位置。
 5. 分别在桌面宽屏与移动端窄屏宽度下核对排版、图名、三类场景与「辨认与画法 / 组合用法」折叠区显示完整。
+6. 有调优方案时，检查并排看、逐版试读和放大切换。打开完整对照图，核对技法手册、返回图册的链接和配图。

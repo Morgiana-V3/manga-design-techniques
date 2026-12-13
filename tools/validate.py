@@ -151,13 +151,101 @@ def rectangle(layout, key, size):
     return tuple(box)
 
 
-def check_composite(root, row, original, allow_custom_source=False):
+def comparison_layout(root, row, page):
+    """检查说明、局部图和每个镜头所属的版本，离线版也执行。"""
+    info = row.get("comparison")
+    require(isinstance(info, dict), "调优方案缺少 comparison")
+    for field in ("question", "summary"):
+        text_field(info, field)
+    doc = text_field(info, "doc")
+    require(doc == "docs/README.md#" + row["id"], "调优笔记应指向手册中同名的章节")
+    manual = local_path(root, {"doc": "docs/README.md"}, "doc")
+    require(f'<a id="{row["id"]}"></a>' in manual.read_text("utf-8-sig"), "调优笔记缺少对应章节")
+
+    if "inset" in info:
+        detail = info["inset"]
+        require(isinstance(detail, dict), "inset 应为局部对照图对象")
+        text_field(detail, "term")
+        path = local_path(root, detail, "src")
+        check_hash(path, detail)
+        with Image.open(path) as picture:
+            require(picture.size == (detail.get("width"), detail.get("height")),
+                    "局部对照图尺寸与登记不符")
+            picture.verify()
+
+    variants = info.get("variants")
+    require(isinstance(variants, list) and len(variants) >= 2, "调优方案至少需要两个对照版本")
+    labels, boxes = set(), []
+    for variant in variants:
+        require(isinstance(variant, dict), "对照版本应为对象")
+        label = text_field(variant, "label")
+        require(label not in labels, f"版本名重复：{label}")
+        labels.add(label)
+        text_field(variant, "note")
+        x, y, r, b = rectangle(variant, "rect", page.size)
+        require(all(x >= right or r <= left or y >= bottom or b <= top
+                    for left, top, right, bottom in boxes), "版本区域相互重叠")
+        boxes.append((x, y, r, b))
+
+    layer = info.get("lettering")
+    require(isinstance(layer, dict), "调优方案缺少 lettering 植字层")
+    used = set()
+    for shot in row["prompts"]:
+        require(isinstance(shot.get("layout"), dict), "拼版镜头缺少 layout")
+        x, y, r, b = rectangle(shot["layout"], "dest", page.size)
+        index = next((i for i, (left, top, right, bottom) in enumerate(boxes)
+                      if left <= x and top <= y and r <= right and b <= bottom), None)
+        require(index is not None, f"镜头不在单一版本内：{shot['key']}")
+        used.add(index)
+    require(len(used) == len(boxes), "有对照版本未包含原生镜头")
+    for source in [*row["prompts"], layer]:
+        name = text_field(source, "sourceFile")
+        require(re.fullmatch("制作用源图/" + re.escape(row["id"]) + r"/[^/\\:?#%]+\.png", name),
+                "镜头与植字层应在对应的源图子目录内")
+        require(re.fullmatch(r"[0-9a-fA-F]{64}", text_field(source, "sourceSha256")), "源图哈希无效")
+
+
+def apply_comparison(root, row, page):
+    """从已校验的镜头拼版和透明植字层还原黑白印稿。"""
+    layer = row["comparison"]["lettering"]
+    path = local_path(root, layer, "sourceFile")
+    check_hash(path, layer)
+    with Image.open(path) as ink:
+        require(ink.format == "PNG" and ink.mode == "RGBA" and ink.size == page.size,
+                "植字层应为与版面同尺寸的透明 RGBA PNG")
+        alpha = ink.getchannel("A")
+        require(alpha.getbbox(), "植字层为空")
+        for shot in row["prompts"]:
+            dest = rectangle(shot["layout"], "dest", page.size)
+            require(alpha.crop(dest).getextrema()[0] == 0, f"植字层覆盖了整格：{shot['key']}")
+        result = page.convert("L").convert("RGB")
+        result.paste(ink, (0, 0), alpha)
+    return result
+
+
+
+def check_composite(root, row, original, allow_custom_source=False, source_root=None):
     shots = row["prompts"]
     # Older catalogs only record prompt text and layout.from/to, with no donor files.
     recorded = any("sourceFile" in shot or (isinstance(shot.get("layout"), dict)
                    and ("crop" in shot["layout"] or "dest" in shot["layout"])) for shot in shots)
-    if not recorded and not (root / "制作用源图" / row["id"]).is_dir():
+    if not recorded and "comparison" not in row and not (root / "制作用源图" / row["id"]).is_dir():
         return False
+    if "comparison" in row:
+        comparison_layout(root, row, original)
+        info = row["comparison"]
+        if info.get("sourceStorage") == "local":
+            digest = text_field(info, "artSha256")
+            require(hashlib.sha256(Path(original.filename).read_bytes()).hexdigest() == digest,
+                    "无注释成图与登记的 SHA-256 不符")
+            if source_root is None:
+                for shot in shots:
+                    if not allow_custom_source:
+                        seed_value(shot.get("seed"), "拼版镜头")
+                    # 本机备份未加载时只能检查裁切框为正，供图尺寸留给完整重建校验。
+                    rectangle(shot["layout"], "crop", (float("inf"), float("inf")))
+                return None
+            root = source_root
     page = Image.new("RGB", original.size, "white")
     for shot in shots:
         path = local_path(root, shot, "sourceFile")
@@ -174,6 +262,8 @@ def check_composite(root, row, original, allow_custom_source=False):
             dest = rectangle(layout, "dest", page.size)
             tile = donor.convert("RGB").crop(crop)
             page.paste(tile.resize((dest[2] - dest[0], dest[3] - dest[1]), Image.Resampling.LANCZOS), dest[:2])
+    if "comparison" in row:
+        page = apply_comparison(root, row, page)
     require(page.convert("RGBA").tobytes() == original.convert("RGBA").tobytes(),
             "从原生镜头按 crop/dest 重建的整页与拼版像素不符")
     return True
@@ -181,6 +271,7 @@ def check_composite(root, row, original, allow_custom_source=False):
 
 @dataclass
 class Report:
+    source_root: Path = None
     ids: set = field(default_factory=set)
     paths: set = field(default_factory=set)
     native: int = 0
@@ -207,6 +298,10 @@ def check_case(root, row, number, report, allow_custom_source=False):
             "scenes 应包含三项非空常用场景")
     shots = row.get("prompts")
     require(isinstance(shots, list) and shots, "至少需要一组 prompts")
+    if row["group"] == "调优方案" or "comparison" in row:
+        require(row["group"] == "调优方案" and isinstance(row.get("comparison"), dict),
+                "调优方案与 comparison 字段需同时登记")
+        require(len(shots) >= 2, "调优方案需保留各版的原生镜头")
     keys = set()
     for i, shot in enumerate(shots, 1):
         require(isinstance(shot, dict), f"第 {i} 组 prompts 应为对象")
@@ -250,7 +345,8 @@ def check_case(root, row, number, report, allow_custom_source=False):
                 report.native_seed += int(seed is not None)
                 report.compared_seed += int(compared)
         else:
-            checked = check_composite(root, row, original, allow_custom_source=allow_custom_source)
+            checked = check_composite(root, row, original, allow_custom_source=allow_custom_source,
+                                      source_root=report.source_root)
             report.composites.append((number, row["term"], len(shots), checked))
     report.pairs += 1
 
@@ -259,6 +355,7 @@ def main():
     cli = argparse.ArgumentParser(description="离线校验手册的目录、图片、提示词和 PNG 生成记录")
     cli.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1],
                      help="含 index.html 的目录，默认是本脚本所在 tools 的上一级")
+    cli.add_argument("--source-root", type=Path, help="包含制作用源图目录的本机备份根目录，提供后严格重建本机归档案例")
     cli.add_argument("--allow-custom-source", action="store_true",
                      help="允许非 NovelAI V5 来源的图像（适用于 Fork 后改用其他模型或手绘拓展），仍校验目录结构与像素一致性。")
     args = cli.parse_args()
@@ -268,7 +365,7 @@ def main():
     except (OSError, ValueError) as error:
         print(f"读取手册失败 · {error}", file=sys.stderr)
         return 1
-    report = Report()
+    report = Report(source_root=args.source_root.expanduser().resolve() if args.source_root else None)
     failures = 0
     for number, row in enumerate(rows, 1):
         try:
@@ -284,7 +381,9 @@ def main():
         print(f"{report.native} 组正负词与原生 PNG 一致，其中 {report.native_seed} 张有内嵌种子，"
               f"{report.compared_seed} 张另有目录种子可供交叉比对。")
     for number, term, count, checked in report.composites:
-        if checked:
+        if checked is None:
+            print(f"拼版 · {number:02d} {term} · 成图哈希、镜头范围与资料校验通过。未指定本机源图，未重建。")
+        elif checked:
             mode_note = "SHA-256 与整页重建像素一致" if args.allow_custom_source else "SHA-256、正负原词和种子；整页重建像素一致"
             print(f"拼版 · {number:02d} {term} · 已核对 {count} 组原生镜头的{mode_note}。")
         else:

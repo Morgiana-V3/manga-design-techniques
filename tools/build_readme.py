@@ -2,7 +2,7 @@
 
 示例：
   python tools/build_readme.py              # 默认：首组展开，其余分类折叠，3 列网格
-  python tools/build_readme.py --expand-all # 全部 7 个分类直接展开
+  python tools/build_readme.py --expand-all # 展开全部分类
   python tools/build_readme.py --cols 2     # 改为 2 列大图网格
 """
 
@@ -18,7 +18,7 @@ import validate
 
 
 def encode_path(rel_path: str) -> str:
-    return quote(rel_path, safe="/")
+    return quote(rel_path, safe="/#")
 
 
 def render_grid(items: list[dict], cols: int) -> str:
@@ -49,6 +49,21 @@ def render_grid(items: list[dict], cols: int) -> str:
     return "\n".join(lines)
 
 
+def render_comparisons(items: list[dict]) -> str:
+    """保留一组对照图的整幅宽度，避免三列缩略图挤掉对白。"""
+    blocks = []
+    for item in items:
+        info = item["comparison"]
+        title = f"#{item['n']:02d} {item['term']}"
+        noted, art = encode_path(item["notedSrc"]), encode_path(item["src"])
+        blocks.append(
+            f"#### {title}\n\n{info['question']}\n\n"
+            f"[![{title}]({noted})]({noted})\n\n"
+            f"[完整对照图]({art}) · [分镜技巧]({encode_path(info['doc'])})"
+        )
+    return "\n\n".join(blocks)
+
+
 def build_markdown(rows: list[dict], cols: int, expand_all: bool) -> str:
     groups: OrderedDict[str, list[dict]] = OrderedDict()
     for row in rows:
@@ -64,8 +79,14 @@ def build_markdown(rows: list[dict], cols: int, expand_all: bool) -> str:
 
     sections = []
     for idx, (name, items) in enumerate(groups.items(), 1):
-        grid = render_grid(items, cols)
+        comparison = name == "调优方案" and all("comparison" in item for item in items)
+        grid = render_comparisons(items) if comparison else render_grid(items, cols)
         header = f'<a id="group-{idx}"></a>\n\n### {idx}. {name}（{len(items)} 个案例）'
+        if comparison:
+            links = " · ".join(
+                f"[{item['term']}]({encode_path(item['comparison']['doc'])})" for item in items
+            )
+            header += f"\n\n{links}"
         if expand_all or idx == 1:
             sections.append(f"{header}\n\n{grid}")
         else:
@@ -78,12 +99,24 @@ def build_markdown(rows: list[dict], cols: int, expand_all: bool) -> str:
             )
 
     gallery_body = "\n\n---\n\n".join(sections)
+    notes = ""
+    if "调优方案" in groups:
+        notes = ("\n[漫画分镜技巧手册](docs/README.md) 从对比图讲起，说明常见问题、分镜画法和适用例外。[离线图文版](docs/index.html) 可逐版切换和放大看图。"
+                 "在图册的「调优方案」中，点选 A、B 等版本可以在同一位置切换试读。\n")
+        for prefix, page, title, mode in (
+            ("script-", "script", "从剧本到漫画分镜", "逐格试读"),
+            ("spread-", "spreads", "跨页编排专题", "逐页试读与模拟中缝"),
+            ("action-outcome", "continuity", "格间叙事专题", "逐版试读"),
+        ):
+            if any(r["id"].startswith(prefix) for r in rows):
+                notes += f"\n[{title} · {mode}](docs/{page}.html)\n"
 
     return f"""# 漫画分镜技巧
 
 一份**可离线使用**的简体中文漫画分镜技法图册，目前收录 **{total_groups} 大分类、{total_cases} 个案例**。
 
-每个案例都包含：**整页黑白分镜示范图** + **三类可迁移的常用叙事场景**（部分含原语术语、画法要点与文献出处）+ **完整可复现的 NovelAI V5 正负提示词与种子**。
+每个案例都包含**黑白分镜示范图、三类常用场景和原始镜头提示词**。部分案例附有原语术语、画法要点和文献出处。
+{notes}
 
 > **交互浏览提示**：本 README 直接展示全部 {total_cases} 张简体注释图（点击任意图片可看高清大图）。如果需要**关键词搜索、按分类筛选、一键复制正负提示词、查看拼版各镜头原词**，请下载仓库后直接双击打开 [`index.html`](index.html)（开启 GitHub Pages 后也可直接在线访问）。
 
@@ -106,18 +139,20 @@ def build_markdown(rows: list[dict], cols: int, expand_all: bool) -> str:
 ├── index.html          # 单文件离线交互式图册（支持搜索、切原图/提示词、放大与保存；同时适配 GitHub Pages）
 ├── 简体注释图/          # 带简体中文图签与常用场景的成品 PNG（适合直接查阅与分享）
 ├── 无注释原图/          # 完整画页原图（单镜头保留 NovelAI V5 原生 PNG 元数据）
-├── 制作用源图/          # 多镜头拼版案例（#60/#61/#67/#72）的原生回图，用于校验与像素级重建
-├── tools/              # 维护与校验脚本（catalog.py / annotate.py / validate.py / build_readme.py）
+├── 制作用源图/          # 原版多镜头拼版的原生回图
+├── docs/               # 分镜技巧手册、插图与出处，从 README.md 读起
+├── tools/              # 维护与校验脚本（目录、注释、图鉴、技法手册与校验）
 ├── AGENTS.md           # 给 AI Coding Agent（Codex / Claude Code / Cursor / Antigravity）的拓展规范
-├── requirements.txt    # Python 依赖（Pillow）
+├── requirements.txt    # Python 依赖（Pillow，构建图文手册另用 markdown-it-py）
 └── LICENSE             # 代码 MIT + 图册内容 CC BY-NC-SA 4.0
 ```
 
-### 离线浏览与取图
+调优案例随附成图、图文说明与逐格数据，可直接离线浏览。原生分镜和透明植字层单独保存在维护者本机。\n\n### 离线浏览与取图
 
 1. **交互式查词与看图**：下载仓库压缩包或 `git clone` 后，直接用浏览器双击打开 `index.html`（无需启动后端服务器；按 `/` 可直接聚焦搜索框，支持按编号、技法名、别名、场景检索）。
 2. **直接取带注释成品图**：进入 `简体注释图/` 按编号与名称获取对应 PNG。
 3. **复用生成参数**：`无注释原图/` 中单镜头 PNG 均保留原始内嵌元数据，可直接拖入 NovelAI 读取参数；多镜头拼版案例可在网页卡片的「提示词」视图中按镜头切换并复制原词。
+4. **学习分镜技巧**　[打开手册全文](docs/README.md)，先看对比图，再用自己的草稿试排。图册的「调优方案」可以逐版试读，点「读技法手册」直达对应章节。
 
 ---
 
@@ -147,11 +182,17 @@ python tools/annotate.py --catalog catalog.json --update-size <new-case-id>
 # 3. 校验并写回 index.html（Fork 后若使用其他模型或手绘，可追加 --allow-custom-source）
 python tools/catalog.py import catalog.json
 
-# 4. 全量离线校验（核对目录、尺寸、注释图逐像素一致性、PNG 元数据与拼版重建）
+# 4. 校验成图、注释、目录及随附的拼版源图
 python tools/validate.py
+
+# 有本机源图备份时，可额外重建调优案例，传入包含“制作用源图”的备份目录
+# python tools/validate.py --source-root "备份目录"
 
 # 5. 同步更新本 README 图鉴（加 --expand-all 可生成全展开版本）
 python tools/build_readme.py
+
+# 6. 修改 docs/README.md 后，重建离线图文版
+python tools/build_notes.py
 ```
 
 ---

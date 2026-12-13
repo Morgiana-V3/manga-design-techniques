@@ -1,16 +1,25 @@
 # 漫画分镜技巧
 
-一份**可离线使用**的简体中文漫画分镜技法图册，目前收录 **7 大分类、88 个案例**。
+一份**可离线使用**的简体中文漫画分镜技法图册，目前收录 **9 大分类、110 个案例**。
 
-每个案例都包含：**整页黑白分镜示范图** + **三类可迁移的常用叙事场景**（部分含原语术语、画法要点与文献出处）+ **完整可复现的 NovelAI V5 正负提示词与种子**。
+每个案例都包含**黑白分镜示范图、三类常用场景和原始镜头提示词**。部分案例附有原语术语、画法要点和文献出处。
 
-> **交互浏览提示**：本 README 直接展示全部 88 张简体注释图（点击任意图片可看高清大图）。如果需要**关键词搜索、按分类筛选、一键复制正负提示词、查看拼版各镜头原词**，请下载仓库后直接双击打开 [`index.html`](index.html)（开启 GitHub Pages 后也可直接在线访问）。
+[漫画分镜技巧手册](docs/README.md) 从对比图讲起，说明常见问题、分镜画法和适用例外。[离线图文版](docs/index.html) 可逐版切换和放大看图。在图册的「调优方案」中，点选 A、B 等版本可以在同一位置切换试读。
 
-**快速跳转**：[格框与版式（18）](#group-1) · [景别与机位（11）](#group-2) · [动作与视线（9）](#group-3) · [节奏与信息（11）](#group-4) · [时空与蒙太奇（10）](#group-5) · [对白与声音（21）](#group-6) · [多人场面与密集分镜（8）](#group-7) · [目录与使用说明](#usage) · [用 Agent 自主拓展](#extend) · [声明与协议](#license)
+[从剧本到漫画分镜 · 逐格试读](docs/script.html)
+
+[跨页编排专题 · 逐页试读与模拟中缝](docs/spreads.html)
+
+[格间叙事专题 · 逐版试读](docs/continuity.html)
+
+
+> **交互浏览提示**：本 README 直接展示全部 110 张简体注释图（点击任意图片可看高清大图）。如果需要**关键词搜索、按分类筛选、一键复制正负提示词、查看拼版各镜头原词**，请下载仓库后直接双击打开 [`index.html`](index.html)（开启 GitHub Pages 后也可直接在线访问）。
+
+**快速跳转**：[格框与版式（18）](#group-1) · [景别与机位（11）](#group-2) · [动作与视线（13）](#group-3) · [节奏与信息（13）](#group-4) · [时空与蒙太奇（10）](#group-5) · [对白与声音（20）](#group-6) · [多人场面与密集分镜（8）](#group-7) · [排线与光影（1）](#group-8) · [调优方案（16）](#group-9) · [目录与使用说明](#usage) · [用 Agent 自主拓展](#extend) · [声明与协议](#license)
 
 ---
 
-## 全部技法图鉴（88 例）
+## 全部技法图鉴（110 例）
 
 <a id="group-1"></a>
 
@@ -87,10 +96,10 @@
 
 <a id="group-3"></a>
 
-### 3. 动作与视线（9 个案例）
+### 3. 动作与视线（13 个案例）
 
 <details>
-<summary>点击展开本分类全部 9 张注释图</summary>
+<summary>点击展开本分类全部 13 张注释图</summary>
 
 <table>
   <tr>
@@ -108,6 +117,16 @@
     <td align="center" valign="top" width="33%"><a href="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/55%20%E5%89%AA%E5%BD%B1%E6%9E%84%E5%9B%BE.png"><img src="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/55%20%E5%89%AA%E5%BD%B1%E6%9E%84%E5%9B%BE.png" alt="#55 剪影构图" width="270"></a><br><b>#55 剪影构图</b><br><sub><a href="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/55%20%E5%89%AA%E5%BD%B1%E6%9E%84%E5%9B%BE.png">注释图</a> · <a href="%E6%97%A0%E6%B3%A8%E9%87%8A%E5%8E%9F%E5%9B%BE/55%20%E5%89%AA%E5%BD%B1%E6%9E%84%E5%9B%BE.png">原图</a></sub></td>
     <td align="center" valign="top" width="33%"><a href="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/57%20%E5%90%8C%E6%A0%BC%E8%BF%9E%E7%BB%AD%E5%8A%A8%E4%BD%9C.png"><img src="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/57%20%E5%90%8C%E6%A0%BC%E8%BF%9E%E7%BB%AD%E5%8A%A8%E4%BD%9C.png" alt="#57 同格连续动作" width="270"></a><br><b>#57 同格连续动作</b><br><sub><a href="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/57%20%E5%90%8C%E6%A0%BC%E8%BF%9E%E7%BB%AD%E5%8A%A8%E4%BD%9C.png">注释图</a> · <a href="%E6%97%A0%E6%B3%A8%E9%87%8A%E5%8E%9F%E5%9B%BE/57%20%E5%90%8C%E6%A0%BC%E8%BF%9E%E7%BB%AD%E5%8A%A8%E4%BD%9C.png">原图</a></sub></td>
   </tr>
+  <tr>
+    <td align="center" valign="top" width="33%"><a href="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/88%20%E9%A2%A4%E5%8A%A8%E7%BA%BF%EF%BC%88%E6%B2%BF%E8%BD%AE%E5%BB%93%EF%BC%89.png"><img src="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/88%20%E9%A2%A4%E5%8A%A8%E7%BA%BF%EF%BC%88%E6%B2%BF%E8%BD%AE%E5%BB%93%EF%BC%89.png" alt="#88 颤动线（沿轮廓）" width="270"></a><br><b>#88 颤动线（沿轮廓）</b><br><sub>circumfixing lines</sub><br><sub><a href="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/88%20%E9%A2%A4%E5%8A%A8%E7%BA%BF%EF%BC%88%E6%B2%BF%E8%BD%AE%E5%BB%93%EF%BC%89.png">注释图</a> · <a href="%E6%97%A0%E6%B3%A8%E9%87%8A%E5%8E%9F%E5%9B%BE/88%20%E9%A2%A4%E5%8A%A8%E7%BA%BF%EF%BC%88%E6%B2%BF%E8%BD%AE%E5%BB%93%EF%BC%89.png">原图</a></sub></td>
+    <td align="center" valign="top" width="33%"><a href="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/89%20%E5%B1%80%E9%83%A8%E6%AE%8B%E5%BD%B1%EF%BC%88%E5%BF%AB%E9%80%9F%E6%91%87%E5%A4%B4%EF%BC%89.png"><img src="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/89%20%E5%B1%80%E9%83%A8%E6%AE%8B%E5%BD%B1%EF%BC%88%E5%BF%AB%E9%80%9F%E6%91%87%E5%A4%B4%EF%BC%89.png" alt="#89 局部残影（快速摇头）" width="270"></a><br><b>#89 局部残影（快速摇头）</b><br><sub>partial polymorphism</sub><br><sub><a href="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/89%20%E5%B1%80%E9%83%A8%E6%AE%8B%E5%BD%B1%EF%BC%88%E5%BF%AB%E9%80%9F%E6%91%87%E5%A4%B4%EF%BC%89.png">注释图</a> · <a href="%E6%97%A0%E6%B3%A8%E9%87%8A%E5%8E%9F%E5%9B%BE/89%20%E5%B1%80%E9%83%A8%E6%AE%8B%E5%BD%B1%EF%BC%88%E5%BF%AB%E9%80%9F%E6%91%87%E5%A4%B4%EF%BC%89.png">原图</a></sub></td>
+    <td align="center" valign="top" width="33%"><a href="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/90%20%E9%80%9F%E5%BA%A6%E7%BA%BF%E6%9B%BF%E4%BB%A3%E8%BD%AE%E5%BB%93.png"><img src="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/90%20%E9%80%9F%E5%BA%A6%E7%BA%BF%E6%9B%BF%E4%BB%A3%E8%BD%AE%E5%BB%93.png" alt="#90 速度线替代轮廓" width="270"></a><br><b>#90 速度线替代轮廓</b><br><sub>suppletion lines</sub><br><sub><a href="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/90%20%E9%80%9F%E5%BA%A6%E7%BA%BF%E6%9B%BF%E4%BB%A3%E8%BD%AE%E5%BB%93.png">注释图</a> · <a href="%E6%97%A0%E6%B3%A8%E9%87%8A%E5%8E%9F%E5%9B%BE/90%20%E9%80%9F%E5%BA%A6%E7%BA%BF%E6%9B%BF%E4%BB%A3%E8%BD%AE%E5%BB%93.png">原图</a></sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="33%"><a href="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/91%20%E6%8E%A5%E8%A7%A6%E7%82%B9%E5%86%B2%E5%87%BB%E6%98%9F.png"><img src="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/91%20%E6%8E%A5%E8%A7%A6%E7%82%B9%E5%86%B2%E5%87%BB%E6%98%9F.png" alt="#91 接触点冲击星" width="270"></a><br><b>#91 接触点冲击星</b><br><sub>impact stars</sub><br><sub><a href="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/91%20%E6%8E%A5%E8%A7%A6%E7%82%B9%E5%86%B2%E5%87%BB%E6%98%9F.png">注释图</a> · <a href="%E6%97%A0%E6%B3%A8%E9%87%8A%E5%8E%9F%E5%9B%BE/91%20%E6%8E%A5%E8%A7%A6%E7%82%B9%E5%86%B2%E5%87%BB%E6%98%9F.png">原图</a></sub></td>
+    <td></td>
+    <td></td>
+  </tr>
 </table>
 
 </details>
@@ -116,10 +135,10 @@
 
 <a id="group-4"></a>
 
-### 4. 节奏与信息（11 个案例）
+### 4. 节奏与信息（13 个案例）
 
 <details>
-<summary>点击展开本分类全部 11 张注释图</summary>
+<summary>点击展开本分类全部 13 张注释图</summary>
 
 <table>
   <tr>
@@ -140,6 +159,11 @@
   <tr>
     <td align="center" valign="top" width="33%"><a href="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/70%20%E6%8D%A2%E5%96%BB%E5%BC%8F%E9%80%89%E6%8B%A9%E5%8F%96%E6%99%AF.png"><img src="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/70%20%E6%8D%A2%E5%96%BB%E5%BC%8F%E9%80%89%E6%8B%A9%E5%8F%96%E6%99%AF.png" alt="#70 换喻式选择取景" width="270"></a><br><b>#70 换喻式选择取景</b><br><sub>metonymic selective framing</sub><br><sub><a href="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/70%20%E6%8D%A2%E5%96%BB%E5%BC%8F%E9%80%89%E6%8B%A9%E5%8F%96%E6%99%AF.png">注释图</a> · <a href="%E6%97%A0%E6%B3%A8%E9%87%8A%E5%8E%9F%E5%9B%BE/70%20%E6%8D%A2%E5%96%BB%E5%BC%8F%E9%80%89%E6%8B%A9%E5%8F%96%E6%99%AF.png">原图</a></sub></td>
     <td align="center" valign="top" width="33%"><a href="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/75%20%E7%83%9F%E5%9B%A2%E6%9B%BF%E4%BB%A3%E5%8F%98%E5%BD%A2.png"><img src="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/75%20%E7%83%9F%E5%9B%A2%E6%9B%BF%E4%BB%A3%E5%8F%98%E5%BD%A2.png" alt="#75 烟团替代变形" width="270"></a><br><b>#75 烟团替代变形</b><br><sub>transformative suppletion panels</sub><br><sub><a href="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/75%20%E7%83%9F%E5%9B%A2%E6%9B%BF%E4%BB%A3%E5%8F%98%E5%BD%A2.png">注释图</a> · <a href="%E6%97%A0%E6%B3%A8%E9%87%8A%E5%8E%9F%E5%9B%BE/75%20%E7%83%9F%E5%9B%A2%E6%9B%BF%E4%BB%A3%E5%8F%98%E5%BD%A2.png">原图</a></sub></td>
+    <td align="center" valign="top" width="33%"><a href="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/92%20%E8%84%B8%E9%83%A8%E7%AB%96%E7%BA%BF%EF%BC%88%E8%84%B8%E8%89%B2%E9%AA%A4%E5%8F%98%EF%BC%89.png"><img src="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/92%20%E8%84%B8%E9%83%A8%E7%AB%96%E7%BA%BF%EF%BC%88%E8%84%B8%E8%89%B2%E9%AA%A4%E5%8F%98%EF%BC%89.png" alt="#92 脸部竖线（脸色骤变）" width="270"></a><br><b>#92 脸部竖线（脸色骤变）</b><br><sub>縦じま</sub><br><sub><a href="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/92%20%E8%84%B8%E9%83%A8%E7%AB%96%E7%BA%BF%EF%BC%88%E8%84%B8%E8%89%B2%E9%AA%A4%E5%8F%98%EF%BC%89.png">注释图</a> · <a href="%E6%97%A0%E6%B3%A8%E9%87%8A%E5%8E%9F%E5%9B%BE/92%20%E8%84%B8%E9%83%A8%E7%AB%96%E7%BA%BF%EF%BC%88%E8%84%B8%E8%89%B2%E9%AA%A4%E5%8F%98%EF%BC%89.png">原图</a></sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="33%"><a href="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/93%20%E6%83%85%E7%BB%AA%E8%83%8C%E6%99%AF%EF%BC%88%E8%8A%B1%E6%9C%B5%EF%BC%89.png"><img src="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/93%20%E6%83%85%E7%BB%AA%E8%83%8C%E6%99%AF%EF%BC%88%E8%8A%B1%E6%9C%B5%EF%BC%89.png" alt="#93 情绪背景（花朵）" width="270"></a><br><b>#93 情绪背景（花朵）</b><br><sub>雰囲気トーン</sub><br><sub><a href="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/93%20%E6%83%85%E7%BB%AA%E8%83%8C%E6%99%AF%EF%BC%88%E8%8A%B1%E6%9C%B5%EF%BC%89.png">注释图</a> · <a href="%E6%97%A0%E6%B3%A8%E9%87%8A%E5%8E%9F%E5%9B%BE/93%20%E6%83%85%E7%BB%AA%E8%83%8C%E6%99%AF%EF%BC%88%E8%8A%B1%E6%9C%B5%EF%BC%89.png">原图</a></sub></td>
+    <td></td>
     <td></td>
   </tr>
 </table>
@@ -184,24 +208,24 @@
 
 <a id="group-6"></a>
 
-### 6. 对白与声音（21 个案例）
+### 6. 对白与声音（20 个案例）
 
 <details>
-<summary>点击展开本分类全部 21 张注释图</summary>
+<summary>点击展开本分类全部 20 张注释图</summary>
 
 <table>
   <tr>
-    <td align="center" valign="top" width="33%"><a href="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/44%20%E5%AF%B9%E7%99%BD%E6%B0%94%E6%B3%A1%E7%9A%84%E9%98%85%E8%AF%BB%E9%A1%BA%E5%BA%8F.png"><img src="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/44%20%E5%AF%B9%E7%99%BD%E6%B0%94%E6%B3%A1%E7%9A%84%E9%98%85%E8%AF%BB%E9%A1%BA%E5%BA%8F.png" alt="#44 对白气泡的阅读顺序" width="270"></a><br><b>#44 对白气泡的阅读顺序</b><br><sub>Speaking Order</sub><br><sub><a href="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/44%20%E5%AF%B9%E7%99%BD%E6%B0%94%E6%B3%A1%E7%9A%84%E9%98%85%E8%AF%BB%E9%A1%BA%E5%BA%8F.png">注释图</a> · <a href="%E6%97%A0%E6%B3%A8%E9%87%8A%E5%8E%9F%E5%9B%BE/44%20%E5%AF%B9%E7%99%BD%E6%B0%94%E6%B3%A1%E7%9A%84%E9%98%85%E8%AF%BB%E9%A1%BA%E5%BA%8F.png">原图</a></sub></td>
-    <td align="center" valign="top" width="33%"><a href="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/45%20%E7%94%BB%E5%A4%96%E5%AF%B9%E7%99%BD.png"><img src="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/45%20%E7%94%BB%E5%A4%96%E5%AF%B9%E7%99%BD.png" alt="#45 画外对白" width="270"></a><br><b>#45 画外对白</b><br><sub>Off-Panel Dialogue</sub><br><sub><a href="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/45%20%E7%94%BB%E5%A4%96%E5%AF%B9%E7%99%BD.png">注释图</a> · <a href="%E6%97%A0%E6%B3%A8%E9%87%8A%E5%8E%9F%E5%9B%BE/45%20%E7%94%BB%E5%A4%96%E5%AF%B9%E7%99%BD.png">原图</a></sub></td>
+    <td align="center" valign="top" width="33%"><a href="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/44%20%E5%AF%B9%E7%99%BD%E6%B0%94%E6%B3%A1%E7%9A%84%E9%98%85%E8%AF%BB%E9%A1%BA%E5%BA%8F.png"><img src="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/44%20%E5%AF%B9%E7%99%BD%E6%B0%94%E6%B3%A1%E7%9A%84%E9%98%85%E8%AF%BB%E9%A1%BA%E5%BA%8F.png" alt="#44 对白气泡的阅读顺序" width="270"></a><br><b>#44 对白气泡的阅读顺序</b><br><sub><a href="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/44%20%E5%AF%B9%E7%99%BD%E6%B0%94%E6%B3%A1%E7%9A%84%E9%98%85%E8%AF%BB%E9%A1%BA%E5%BA%8F.png">注释图</a> · <a href="%E6%97%A0%E6%B3%A8%E9%87%8A%E5%8E%9F%E5%9B%BE/44%20%E5%AF%B9%E7%99%BD%E6%B0%94%E6%B3%A1%E7%9A%84%E9%98%85%E8%AF%BB%E9%A1%BA%E5%BA%8F.png">原图</a></sub></td>
+    <td align="center" valign="top" width="33%"><a href="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/45%20%E7%94%BB%E5%A4%96%E5%AF%B9%E7%99%BD.png"><img src="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/45%20%E7%94%BB%E5%A4%96%E5%AF%B9%E7%99%BD.png" alt="#45 画外对白" width="270"></a><br><b>#45 画外对白</b><br><sub><a href="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/45%20%E7%94%BB%E5%A4%96%E5%AF%B9%E7%99%BD.png">注释图</a> · <a href="%E6%97%A0%E6%B3%A8%E9%87%8A%E5%8E%9F%E5%9B%BE/45%20%E7%94%BB%E5%A4%96%E5%AF%B9%E7%99%BD.png">原图</a></sub></td>
     <td align="center" valign="top" width="33%"><a href="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/46%20%E5%A3%B0%E9%9F%B3%E6%A1%A5%EF%BC%88%E5%A3%B0%E6%A1%A5%EF%BC%89.png"><img src="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/46%20%E5%A3%B0%E9%9F%B3%E6%A1%A5%EF%BC%88%E5%A3%B0%E6%A1%A5%EF%BC%89.png" alt="#46 声音桥（声桥）" width="270"></a><br><b>#46 声音桥（声桥）</b><br><sub><a href="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/46%20%E5%A3%B0%E9%9F%B3%E6%A1%A5%EF%BC%88%E5%A3%B0%E6%A1%A5%EF%BC%89.png">注释图</a> · <a href="%E6%97%A0%E6%B3%A8%E9%87%8A%E5%8E%9F%E5%9B%BE/46%20%E5%A3%B0%E9%9F%B3%E6%A1%A5%EF%BC%88%E5%A3%B0%E6%A1%A5%EF%BC%89.png">原图</a></sub></td>
   </tr>
   <tr>
     <td align="center" valign="top" width="33%"><a href="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/47%20%E6%97%A0%E5%AD%97%E5%88%86%E9%95%9C.png"><img src="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/47%20%E6%97%A0%E5%AD%97%E5%88%86%E9%95%9C.png" alt="#47 无字分镜" width="270"></a><br><b>#47 无字分镜</b><br><sub><a href="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/47%20%E6%97%A0%E5%AD%97%E5%88%86%E9%95%9C.png">注释图</a> · <a href="%E6%97%A0%E6%B3%A8%E9%87%8A%E5%8E%9F%E5%9B%BE/47%20%E6%97%A0%E5%AD%97%E5%88%86%E9%95%9C.png">原图</a></sub></td>
     <td align="center" valign="top" width="33%"><a href="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/48%20%E6%8B%9F%E5%A3%B0%E5%AD%97%EF%BC%88%E9%9F%B3%E6%95%88%E5%AD%97%EF%BC%89.png"><img src="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/48%20%E6%8B%9F%E5%A3%B0%E5%AD%97%EF%BC%88%E9%9F%B3%E6%95%88%E5%AD%97%EF%BC%89.png" alt="#48 拟声字（音效字）" width="270"></a><br><b>#48 拟声字（音效字）</b><br><sub><a href="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/48%20%E6%8B%9F%E5%A3%B0%E5%AD%97%EF%BC%88%E9%9F%B3%E6%95%88%E5%AD%97%EF%BC%89.png">注释图</a> · <a href="%E6%97%A0%E6%B3%A8%E9%87%8A%E5%8E%9F%E5%9B%BE/48%20%E6%8B%9F%E5%A3%B0%E5%AD%97%EF%BC%88%E9%9F%B3%E6%95%88%E5%AD%97%EF%BC%89.png">原图</a></sub></td>
-    <td align="center" valign="top" width="33%"><a href="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/49%20%E8%BD%AE%E5%BB%93%E7%9B%B8%E5%88%87%EF%BC%88%E6%B0%94%E6%B3%A1%E9%81%BF%E5%88%87%EF%BC%89.png"><img src="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/49%20%E8%BD%AE%E5%BB%93%E7%9B%B8%E5%88%87%EF%BC%88%E6%B0%94%E6%B3%A1%E9%81%BF%E5%88%87%EF%BC%89.png" alt="#49 轮廓相切（气泡避切）" width="270"></a><br><b>#49 轮廓相切（气泡避切）</b><br><sub>Tangents</sub><br><sub><a href="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/49%20%E8%BD%AE%E5%BB%93%E7%9B%B8%E5%88%87%EF%BC%88%E6%B0%94%E6%B3%A1%E9%81%BF%E5%88%87%EF%BC%89.png">注释图</a> · <a href="%E6%97%A0%E6%B3%A8%E9%87%8A%E5%8E%9F%E5%9B%BE/49%20%E8%BD%AE%E5%BB%93%E7%9B%B8%E5%88%87%EF%BC%88%E6%B0%94%E6%B3%A1%E9%81%BF%E5%88%87%EF%BC%89.png">原图</a></sub></td>
+    <td align="center" valign="top" width="33%"><a href="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/49%20%E8%BD%AE%E5%BB%93%E7%9B%B8%E5%88%87%EF%BC%88%E6%B0%94%E6%B3%A1%E9%81%BF%E5%88%87%EF%BC%89.png"><img src="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/49%20%E8%BD%AE%E5%BB%93%E7%9B%B8%E5%88%87%EF%BC%88%E6%B0%94%E6%B3%A1%E9%81%BF%E5%88%87%EF%BC%89.png" alt="#49 轮廓相切（气泡避切）" width="270"></a><br><b>#49 轮廓相切（气泡避切）</b><br><sub><a href="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/49%20%E8%BD%AE%E5%BB%93%E7%9B%B8%E5%88%87%EF%BC%88%E6%B0%94%E6%B3%A1%E9%81%BF%E5%88%87%EF%BC%89.png">注释图</a> · <a href="%E6%97%A0%E6%B3%A8%E9%87%8A%E5%8E%9F%E5%9B%BE/49%20%E8%BD%AE%E5%BB%93%E7%9B%B8%E5%88%87%EF%BC%88%E6%B0%94%E6%B3%A1%E9%81%BF%E5%88%87%EF%BC%89.png">原图</a></sub></td>
   </tr>
   <tr>
-    <td align="center" valign="top" width="33%"><a href="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/59%20%E8%80%B3%E8%AF%AD%E6%B0%94%E6%B3%A1%EF%BC%88%E8%99%9A%E7%BA%BF%E6%B0%94%E6%B3%A1%EF%BC%89.png"><img src="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/59%20%E8%80%B3%E8%AF%AD%E6%B0%94%E6%B3%A1%EF%BC%88%E8%99%9A%E7%BA%BF%E6%B0%94%E6%B3%A1%EF%BC%89.png" alt="#59 耳语气泡（虚线气泡）" width="270"></a><br><b>#59 耳语气泡（虚线气泡）</b><br><sub>Whispering</sub><br><sub><a href="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/59%20%E8%80%B3%E8%AF%AD%E6%B0%94%E6%B3%A1%EF%BC%88%E8%99%9A%E7%BA%BF%E6%B0%94%E6%B3%A1%EF%BC%89.png">注释图</a> · <a href="%E6%97%A0%E6%B3%A8%E9%87%8A%E5%8E%9F%E5%9B%BE/59%20%E8%80%B3%E8%AF%AD%E6%B0%94%E6%B3%A1%EF%BC%88%E8%99%9A%E7%BA%BF%E6%B0%94%E6%B3%A1%EF%BC%89.png">原图</a></sub></td>
+    <td align="center" valign="top" width="33%"><a href="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/59%20%E8%80%B3%E8%AF%AD%E6%B0%94%E6%B3%A1%EF%BC%88%E8%99%9A%E7%BA%BF%E6%B0%94%E6%B3%A1%EF%BC%89.png"><img src="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/59%20%E8%80%B3%E8%AF%AD%E6%B0%94%E6%B3%A1%EF%BC%88%E8%99%9A%E7%BA%BF%E6%B0%94%E6%B3%A1%EF%BC%89.png" alt="#59 耳语气泡（虚线气泡）" width="270"></a><br><b>#59 耳语气泡（虚线气泡）</b><br><sub><a href="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/59%20%E8%80%B3%E8%AF%AD%E6%B0%94%E6%B3%A1%EF%BC%88%E8%99%9A%E7%BA%BF%E6%B0%94%E6%B3%A1%EF%BC%89.png">注释图</a> · <a href="%E6%97%A0%E6%B3%A8%E9%87%8A%E5%8E%9F%E5%9B%BE/59%20%E8%80%B3%E8%AF%AD%E6%B0%94%E6%B3%A1%EF%BC%88%E8%99%9A%E7%BA%BF%E6%B0%94%E6%B3%A1%EF%BC%89.png">原图</a></sub></td>
     <td align="center" valign="top" width="33%"><a href="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/71%20%E6%8B%9F%E5%A3%B0%E8%AF%8D%E6%9B%BF%E4%BB%A3%E5%8A%A8%E4%BD%9C.png"><img src="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/71%20%E6%8B%9F%E5%A3%B0%E8%AF%8D%E6%9B%BF%E4%BB%A3%E5%8A%A8%E4%BD%9C.png" alt="#71 拟声词替代动作" width="270"></a><br><b>#71 拟声词替代动作</b><br><sub>text-substitution of onomatopoeia</sub><br><sub><a href="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/71%20%E6%8B%9F%E5%A3%B0%E8%AF%8D%E6%9B%BF%E4%BB%A3%E5%8A%A8%E4%BD%9C.png">注释图</a> · <a href="%E6%97%A0%E6%B3%A8%E9%87%8A%E5%8E%9F%E5%9B%BE/71%20%E6%8B%9F%E5%A3%B0%E8%AF%8D%E6%9B%BF%E4%BB%A3%E5%8A%A8%E4%BD%9C.png">原图</a></sub></td>
     <td align="center" valign="top" width="33%"><a href="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/76%20%E7%94%B5%E6%B3%A2%E6%B0%94%E6%B3%A1.png"><img src="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/76%20%E7%94%B5%E6%B3%A2%E6%B0%94%E6%B3%A1.png" alt="#76 电波气泡" width="270"></a><br><b>#76 电波气泡</b><br><sub>Radio Balloons</sub><br><sub><a href="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/76%20%E7%94%B5%E6%B3%A2%E6%B0%94%E6%B3%A1.png">注释图</a> · <a href="%E6%97%A0%E6%B3%A8%E9%87%8A%E5%8E%9F%E5%9B%BE/76%20%E7%94%B5%E6%B3%A2%E6%B0%94%E6%B3%A1.png">原图</a></sub></td>
   </tr>
@@ -222,8 +246,8 @@
   </tr>
   <tr>
     <td align="center" valign="top" width="33%"><a href="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/86%20%E8%B4%B4%E8%BE%B9%E6%B0%94%E6%B3%A1%EF%BC%88%E5%B9%B3%E5%88%87%EF%BC%89.png"><img src="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/86%20%E8%B4%B4%E8%BE%B9%E6%B0%94%E6%B3%A1%EF%BC%88%E5%B9%B3%E5%88%87%EF%BC%89.png" alt="#86 贴边气泡（平切）" width="270"></a><br><b>#86 贴边气泡（平切）</b><br><sub>Butting Balloons</sub><br><sub><a href="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/86%20%E8%B4%B4%E8%BE%B9%E6%B0%94%E6%B3%A1%EF%BC%88%E5%B9%B3%E5%88%87%EF%BC%89.png">注释图</a> · <a href="%E6%97%A0%E6%B3%A8%E9%87%8A%E5%8E%9F%E5%9B%BE/86%20%E8%B4%B4%E8%BE%B9%E6%B0%94%E6%B3%A1%EF%BC%88%E5%B9%B3%E5%88%87%EF%BC%89.png">原图</a></sub></td>
-    <td align="center" valign="top" width="33%"><a href="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/87%20%E7%9C%81%E7%95%A5%E5%8F%B7%E5%9B%9E%E5%BA%94.png"><img src="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/87%20%E7%9C%81%E7%95%A5%E5%8F%B7%E5%9B%9E%E5%BA%94.png" alt="#87 省略号回应" width="270"></a><br><b>#87 省略号回应</b><br><sub><a href="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/87%20%E7%9C%81%E7%95%A5%E5%8F%B7%E5%9B%9E%E5%BA%94.png">注释图</a> · <a href="%E6%97%A0%E6%B3%A8%E9%87%8A%E5%8E%9F%E5%9B%BE/87%20%E7%9C%81%E7%95%A5%E5%8F%B7%E5%9B%9E%E5%BA%94.png">原图</a></sub></td>
-    <td align="center" valign="top" width="33%"><a href="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/88%20%E5%9B%BE%E5%83%8F%E6%B0%94%E6%B3%A1.png"><img src="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/88%20%E5%9B%BE%E5%83%8F%E6%B0%94%E6%B3%A1.png" alt="#88 图像气泡" width="270"></a><br><b>#88 图像气泡</b><br><sub>Images in Carrier content</sub><br><sub><a href="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/88%20%E5%9B%BE%E5%83%8F%E6%B0%94%E6%B3%A1.png">注释图</a> · <a href="%E6%97%A0%E6%B3%A8%E9%87%8A%E5%8E%9F%E5%9B%BE/88%20%E5%9B%BE%E5%83%8F%E6%B0%94%E6%B3%A1.png">原图</a></sub></td>
+    <td align="center" valign="top" width="33%"><a href="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/87%20%E5%9B%BE%E5%83%8F%E6%B0%94%E6%B3%A1.png"><img src="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/87%20%E5%9B%BE%E5%83%8F%E6%B0%94%E6%B3%A1.png" alt="#87 图像气泡" width="270"></a><br><b>#87 图像气泡</b><br><sub>Images in Carrier content</sub><br><sub><a href="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/87%20%E5%9B%BE%E5%83%8F%E6%B0%94%E6%B3%A1.png">注释图</a> · <a href="%E6%97%A0%E6%B3%A8%E9%87%8A%E5%8E%9F%E5%9B%BE/87%20%E5%9B%BE%E5%83%8F%E6%B0%94%E6%B3%A1.png">原图</a></sub></td>
+    <td></td>
   </tr>
 </table>
 
@@ -260,6 +284,166 @@
 
 ---
 
+<a id="group-8"></a>
+
+### 8. 排线与光影（1 个案例）
+
+<details>
+<summary>点击展开本分类全部 1 张注释图</summary>
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="33%"><a href="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/94%20%E9%BB%91%E7%99%BD%E5%8F%8D%E8%BD%AC%EF%BC%88%E8%B4%9F%E7%89%87%E6%95%88%E6%9E%9C%EF%BC%89.png"><img src="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/94%20%E9%BB%91%E7%99%BD%E5%8F%8D%E8%BD%AC%EF%BC%88%E8%B4%9F%E7%89%87%E6%95%88%E6%9E%9C%EF%BC%89.png" alt="#94 黑白反转（负片效果）" width="270"></a><br><b>#94 黑白反转（负片效果）</b><br><sub>白黒反転</sub><br><sub><a href="%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/94%20%E9%BB%91%E7%99%BD%E5%8F%8D%E8%BD%AC%EF%BC%88%E8%B4%9F%E7%89%87%E6%95%88%E6%9E%9C%EF%BC%89.png">注释图</a> · <a href="%E6%97%A0%E6%B3%A8%E9%87%8A%E5%8E%9F%E5%9B%BE/94%20%E9%BB%91%E7%99%BD%E5%8F%8D%E8%BD%AC%EF%BC%88%E8%B4%9F%E7%89%87%E6%95%88%E6%9E%9C%EF%BC%89.png">原图</a></sub></td>
+    <td></td>
+    <td></td>
+  </tr>
+</table>
+
+</details>
+
+---
+
+<a id="group-9"></a>
+
+### 9. 调优方案（16 个案例）
+
+[同页相似镜头（站位与机位）](docs/README.md#dialogue-angles) · [动作省略与结果确认](docs/README.md#action-outcome) · [同框交代空间关系](docs/README.md#shared-space) · [运动换向与折返](docs/README.md#turn-back) · [用状态变化交代时间](docs/README.md#time-trace) · [角色获知信息的时机](docs/README.md#character-knowledge) · [先画反应，延后揭示](docs/README.md#reaction-first) · [让声音跨格转场](docs/README.md#sound-overlap) · [让两页各自成组](docs/README.md#spread-separation) · [从右页末格接到左页首格](docs/README.md#spread-handoff) · [对页大格的主次](docs/README.md#spread-emphasis) · [跨页主角避开装订线](docs/README.md#spread-binding) · [把误认和纠正分开画](docs/README.md#script-misread) · [让画面透露说话人隐瞒的事](docs/README.md#script-contrast) · [把赶路的格子留给目的](docs/README.md#script-goal) · [前后景合画，交代去向](docs/README.md#script-depth)
+
+<details>
+<summary>点击展开本分类全部 16 张注释图</summary>
+
+#### #95 同页相似镜头（站位与机位）
+
+人物站着不动，怎样避免同页反复出现相似的脸？
+
+[![#95 同页相似镜头（站位与机位）](%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/95%20%E5%90%8C%E9%A1%B5%E7%9B%B8%E4%BC%BC%E9%95%9C%E5%A4%B4%EF%BC%88%E7%AB%99%E4%BD%8D%E4%B8%8E%E6%9C%BA%E4%BD%8D%EF%BC%89.png)](%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/95%20%E5%90%8C%E9%A1%B5%E7%9B%B8%E4%BC%BC%E9%95%9C%E5%A4%B4%EF%BC%88%E7%AB%99%E4%BD%8D%E4%B8%8E%E6%9C%BA%E4%BD%8D%EF%BC%89.png)
+
+[完整对照图](%E6%97%A0%E6%B3%A8%E9%87%8A%E5%8E%9F%E5%9B%BE/95%20%E5%90%8C%E9%A1%B5%E7%9B%B8%E4%BC%BC%E9%95%9C%E5%A4%B4%EF%BC%88%E7%AB%99%E4%BD%8D%E4%B8%8E%E6%9C%BA%E4%BD%8D%EF%BC%89.png) · [分镜技巧](docs/README.md#dialogue-angles)
+
+#### #96 动作省略与结果确认
+
+这一球进了吗？
+
+[![#96 动作省略与结果确认](%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/96%20%E5%8A%A8%E4%BD%9C%E7%9C%81%E7%95%A5%E4%B8%8E%E7%BB%93%E6%9E%9C%E7%A1%AE%E8%AE%A4.png)](%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/96%20%E5%8A%A8%E4%BD%9C%E7%9C%81%E7%95%A5%E4%B8%8E%E7%BB%93%E6%9E%9C%E7%A1%AE%E8%AE%A4.png)
+
+[完整对照图](%E6%97%A0%E6%B3%A8%E9%87%8A%E5%8E%9F%E5%9B%BE/96%20%E5%8A%A8%E4%BD%9C%E7%9C%81%E7%95%A5%E4%B8%8E%E7%BB%93%E6%9E%9C%E7%A1%AE%E8%AE%A4.png) · [分镜技巧](docs/README.md#action-outcome)
+
+#### #97 同框交代空间关系
+
+她为什么说「我倒是想」？
+
+[![#97 同框交代空间关系](%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/97%20%E5%90%8C%E6%A1%86%E4%BA%A4%E4%BB%A3%E7%A9%BA%E9%97%B4%E5%85%B3%E7%B3%BB.png)](%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/97%20%E5%90%8C%E6%A1%86%E4%BA%A4%E4%BB%A3%E7%A9%BA%E9%97%B4%E5%85%B3%E7%B3%BB.png)
+
+[完整对照图](%E6%97%A0%E6%B3%A8%E9%87%8A%E5%8E%9F%E5%9B%BE/97%20%E5%90%8C%E6%A1%86%E4%BA%A4%E4%BB%A3%E7%A9%BA%E9%97%B4%E5%85%B3%E7%B3%BB.png) · [分镜技巧](docs/README.md#shared-space)
+
+#### #98 运动换向与折返
+
+小白是掉了头，还是镜头换到了另一边？
+
+[![#98 运动换向与折返](%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/98%20%E8%BF%90%E5%8A%A8%E6%8D%A2%E5%90%91%E4%B8%8E%E6%8A%98%E8%BF%94.png)](%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/98%20%E8%BF%90%E5%8A%A8%E6%8D%A2%E5%90%91%E4%B8%8E%E6%8A%98%E8%BF%94.png)
+
+[完整对照图](%E6%97%A0%E6%B3%A8%E9%87%8A%E5%8E%9F%E5%9B%BE/98%20%E8%BF%90%E5%8A%A8%E6%8D%A2%E5%90%91%E4%B8%8E%E6%8A%98%E8%BF%94.png) · [分镜技巧](docs/README.md#turn-back)
+
+#### #99 用状态变化交代时间
+
+她才看了一眼门口，还是已经等了一阵？
+
+[![#99 用状态变化交代时间](%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/99%20%E7%94%A8%E7%8A%B6%E6%80%81%E5%8F%98%E5%8C%96%E4%BA%A4%E4%BB%A3%E6%97%B6%E9%97%B4.png)](%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/99%20%E7%94%A8%E7%8A%B6%E6%80%81%E5%8F%98%E5%8C%96%E4%BA%A4%E4%BB%A3%E6%97%B6%E9%97%B4.png)
+
+[完整对照图](%E6%97%A0%E6%B3%A8%E9%87%8A%E5%8E%9F%E5%9B%BE/99%20%E7%94%A8%E7%8A%B6%E6%80%81%E5%8F%98%E5%8C%96%E4%BA%A4%E4%BB%A3%E6%97%B6%E9%97%B4.png) · [分镜技巧](docs/README.md#time-trace)
+
+#### #100 角色获知信息的时机
+
+她从哪一格起，才看得见门外的花？
+
+[![#100 角色获知信息的时机](%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/100%20%E8%A7%92%E8%89%B2%E8%8E%B7%E7%9F%A5%E4%BF%A1%E6%81%AF%E7%9A%84%E6%97%B6%E6%9C%BA.png)](%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/100%20%E8%A7%92%E8%89%B2%E8%8E%B7%E7%9F%A5%E4%BF%A1%E6%81%AF%E7%9A%84%E6%97%B6%E6%9C%BA.png)
+
+[完整对照图](%E6%97%A0%E6%B3%A8%E9%87%8A%E5%8E%9F%E5%9B%BE/100%20%E8%A7%92%E8%89%B2%E8%8E%B7%E7%9F%A5%E4%BF%A1%E6%81%AF%E7%9A%84%E6%97%B6%E6%9C%BA.png) · [分镜技巧](docs/README.md#character-knowledge)
+
+#### #101 先画反应，延后揭示
+
+最后一格把你的注意力留在了哪里？
+
+[![#101 先画反应，延后揭示](%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/101%20%E5%85%88%E7%94%BB%E5%8F%8D%E5%BA%94%EF%BC%8C%E5%BB%B6%E5%90%8E%E6%8F%AD%E7%A4%BA.png)](%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/101%20%E5%85%88%E7%94%BB%E5%8F%8D%E5%BA%94%EF%BC%8C%E5%BB%B6%E5%90%8E%E6%8F%AD%E7%A4%BA.png)
+
+[完整对照图](%E6%97%A0%E6%B3%A8%E9%87%8A%E5%8E%9F%E5%9B%BE/101%20%E5%85%88%E7%94%BB%E5%8F%8D%E5%BA%94%EF%BC%8C%E5%BB%B6%E5%90%8E%E6%8F%AD%E7%A4%BA.png) · [分镜技巧](docs/README.md#reaction-first)
+
+#### #102 让声音跨格转场
+
+第一声铃响时，你还看得见鲸鱼吗？
+
+[![#102 让声音跨格转场](%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/102%20%E8%AE%A9%E5%A3%B0%E9%9F%B3%E8%B7%A8%E6%A0%BC%E8%BD%AC%E5%9C%BA.png)](%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/102%20%E8%AE%A9%E5%A3%B0%E9%9F%B3%E8%B7%A8%E6%A0%BC%E8%BD%AC%E5%9C%BA.png)
+
+[完整对照图](%E6%97%A0%E6%B3%A8%E9%87%8A%E5%8E%9F%E5%9B%BE/102%20%E8%AE%A9%E5%A3%B0%E9%9F%B3%E8%B7%A8%E6%A0%BC%E8%BD%AC%E5%9C%BA.png) · [分镜技巧](docs/README.md#sound-overlap)
+
+#### #103 让两页各自成组
+
+读完「三」，你接着看见了什么？
+
+[![#103 让两页各自成组](%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/103%20%E8%AE%A9%E4%B8%A4%E9%A1%B5%E5%90%84%E8%87%AA%E6%88%90%E7%BB%84.png)](%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/103%20%E8%AE%A9%E4%B8%A4%E9%A1%B5%E5%90%84%E8%87%AA%E6%88%90%E7%BB%84.png)
+
+[完整对照图](%E6%97%A0%E6%B3%A8%E9%87%8A%E5%8E%9F%E5%9B%BE/103%20%E8%AE%A9%E4%B8%A4%E9%A1%B5%E5%90%84%E8%87%AA%E6%88%90%E7%BB%84.png) · [分镜技巧](docs/README.md#spread-separation)
+
+#### #104 从右页末格接到左页首格
+
+汽笛响起后，下一格里有什么？
+
+[![#104 从右页末格接到左页首格](%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/104%20%E4%BB%8E%E5%8F%B3%E9%A1%B5%E6%9C%AB%E6%A0%BC%E6%8E%A5%E5%88%B0%E5%B7%A6%E9%A1%B5%E9%A6%96%E6%A0%BC.png)](%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/104%20%E4%BB%8E%E5%8F%B3%E9%A1%B5%E6%9C%AB%E6%A0%BC%E6%8E%A5%E5%88%B0%E5%B7%A6%E9%A1%B5%E9%A6%96%E6%A0%BC.png)
+
+[完整对照图](%E6%97%A0%E6%B3%A8%E9%87%8A%E5%8E%9F%E5%9B%BE/104%20%E4%BB%8E%E5%8F%B3%E9%A1%B5%E6%9C%AB%E6%A0%BC%E6%8E%A5%E5%88%B0%E5%B7%A6%E9%A1%B5%E9%A6%96%E6%A0%BC.png) · [分镜技巧](docs/README.md#spread-handoff)
+
+#### #105 对页大格的主次
+
+合上书，你更记得谁的轮廓？
+
+[![#105 对页大格的主次](%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/105%20%E5%AF%B9%E9%A1%B5%E5%A4%A7%E6%A0%BC%E7%9A%84%E4%B8%BB%E6%AC%A1.png)](%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/105%20%E5%AF%B9%E9%A1%B5%E5%A4%A7%E6%A0%BC%E7%9A%84%E4%B8%BB%E6%AC%A1.png)
+
+[完整对照图](%E6%97%A0%E6%B3%A8%E9%87%8A%E5%8E%9F%E5%9B%BE/105%20%E5%AF%B9%E9%A1%B5%E5%A4%A7%E6%A0%BC%E7%9A%84%E4%B8%BB%E6%AC%A1.png) · [分镜技巧](docs/README.md#spread-emphasis)
+
+#### #106 跨页主角避开装订线
+
+如果遮住正中一条，你还能找到他吗？
+
+[![#106 跨页主角避开装订线](%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/106%20%E8%B7%A8%E9%A1%B5%E4%B8%BB%E8%A7%92%E9%81%BF%E5%BC%80%E8%A3%85%E8%AE%A2%E7%BA%BF.png)](%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/106%20%E8%B7%A8%E9%A1%B5%E4%B8%BB%E8%A7%92%E9%81%BF%E5%BC%80%E8%A3%85%E8%AE%A2%E7%BA%BF.png)
+
+[完整对照图](%E6%97%A0%E6%B3%A8%E9%87%8A%E5%8E%9F%E5%9B%BE/106%20%E8%B7%A8%E9%A1%B5%E4%B8%BB%E8%A7%92%E9%81%BF%E5%BC%80%E8%A3%85%E8%AE%A2%E7%BA%BF.png) · [分镜技巧](docs/README.md#spread-binding)
+
+#### #107 把误认和纠正分开画
+
+她从一开始就知道自己没中吗？
+
+[![#107 把误认和纠正分开画](%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/107%20%E6%8A%8A%E8%AF%AF%E8%AE%A4%E5%92%8C%E7%BA%A0%E6%AD%A3%E5%88%86%E5%BC%80%E7%94%BB.png)](%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/107%20%E6%8A%8A%E8%AF%AF%E8%AE%A4%E5%92%8C%E7%BA%A0%E6%AD%A3%E5%88%86%E5%BC%80%E7%94%BB.png)
+
+[完整对照图](%E6%97%A0%E6%B3%A8%E9%87%8A%E5%8E%9F%E5%9B%BE/107%20%E6%8A%8A%E8%AF%AF%E8%AE%A4%E5%92%8C%E7%BA%A0%E6%AD%A3%E5%88%86%E5%BC%80%E7%94%BB.png) · [分镜技巧](docs/README.md#script-misread)
+
+#### #108 让画面透露说话人隐瞒的事
+
+你和电话那头的人，谁知道食堂里有多少人？
+
+[![#108 让画面透露说话人隐瞒的事](%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/108%20%E8%AE%A9%E7%94%BB%E9%9D%A2%E9%80%8F%E9%9C%B2%E8%AF%B4%E8%AF%9D%E4%BA%BA%E9%9A%90%E7%9E%92%E7%9A%84%E4%BA%8B.png)](%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/108%20%E8%AE%A9%E7%94%BB%E9%9D%A2%E9%80%8F%E9%9C%B2%E8%AF%B4%E8%AF%9D%E4%BA%BA%E9%9A%90%E7%9E%92%E7%9A%84%E4%BA%8B.png)
+
+[完整对照图](%E6%97%A0%E6%B3%A8%E9%87%8A%E5%8E%9F%E5%9B%BE/108%20%E8%AE%A9%E7%94%BB%E9%9D%A2%E9%80%8F%E9%9C%B2%E8%AF%B4%E8%AF%9D%E4%BA%BA%E9%9A%90%E7%9E%92%E7%9A%84%E4%BA%8B.png) · [分镜技巧](docs/README.md#script-contrast)
+
+#### #109 把赶路的格子留给目的
+
+为什么偏偏今天不能白跑？
+
+[![#109 把赶路的格子留给目的](%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/109%20%E6%8A%8A%E8%B5%B6%E8%B7%AF%E7%9A%84%E6%A0%BC%E5%AD%90%E7%95%99%E7%BB%99%E7%9B%AE%E7%9A%84.png)](%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/109%20%E6%8A%8A%E8%B5%B6%E8%B7%AF%E7%9A%84%E6%A0%BC%E5%AD%90%E7%95%99%E7%BB%99%E7%9B%AE%E7%9A%84.png)
+
+[完整对照图](%E6%97%A0%E6%B3%A8%E9%87%8A%E5%8E%9F%E5%9B%BE/109%20%E6%8A%8A%E8%B5%B6%E8%B7%AF%E7%9A%84%E6%A0%BC%E5%AD%90%E7%95%99%E7%BB%99%E7%9B%AE%E7%9A%84.png) · [分镜技巧](docs/README.md#script-goal)
+
+#### #110 前后景合画，交代去向
+
+女孩跑远时，开头那把伞在哪里？
+
+[![#110 前后景合画，交代去向](%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/110%20%E5%89%8D%E5%90%8E%E6%99%AF%E5%90%88%E7%94%BB%EF%BC%8C%E4%BA%A4%E4%BB%A3%E5%8E%BB%E5%90%91.png)](%E7%AE%80%E4%BD%93%E6%B3%A8%E9%87%8A%E5%9B%BE/110%20%E5%89%8D%E5%90%8E%E6%99%AF%E5%90%88%E7%94%BB%EF%BC%8C%E4%BA%A4%E4%BB%A3%E5%8E%BB%E5%90%91.png)
+
+[完整对照图](%E6%97%A0%E6%B3%A8%E9%87%8A%E5%8E%9F%E5%9B%BE/110%20%E5%89%8D%E5%90%8E%E6%99%AF%E5%90%88%E7%94%BB%EF%BC%8C%E4%BA%A4%E4%BB%A3%E5%8E%BB%E5%90%91.png) · [分镜技巧](docs/README.md#script-depth)
+
+</details>
+
+---
+
 <a id="usage"></a>
 
 ## 目录结构与离线使用
@@ -269,18 +453,22 @@
 ├── index.html          # 单文件离线交互式图册（支持搜索、切原图/提示词、放大与保存；同时适配 GitHub Pages）
 ├── 简体注释图/          # 带简体中文图签与常用场景的成品 PNG（适合直接查阅与分享）
 ├── 无注释原图/          # 完整画页原图（单镜头保留 NovelAI V5 原生 PNG 元数据）
-├── 制作用源图/          # 多镜头拼版案例（#60/#61/#67/#72）的原生回图，用于校验与像素级重建
-├── tools/              # 维护与校验脚本（catalog.py / annotate.py / validate.py / build_readme.py）
+├── 制作用源图/          # 原版多镜头拼版的原生回图
+├── docs/               # 分镜技巧手册、插图与出处，从 README.md 读起
+├── tools/              # 维护与校验脚本（目录、注释、图鉴、技法手册与校验）
 ├── AGENTS.md           # 给 AI Coding Agent（Codex / Claude Code / Cursor / Antigravity）的拓展规范
-├── requirements.txt    # Python 依赖（Pillow）
+├── requirements.txt    # Python 依赖（Pillow，构建图文手册另用 markdown-it-py）
 └── LICENSE             # 代码 MIT + 图册内容 CC BY-NC-SA 4.0
 ```
+
+调优案例随附成图、图文说明与逐格数据，可直接离线浏览。原生分镜和透明植字层单独保存在维护者本机。
 
 ### 离线浏览与取图
 
 1. **交互式查词与看图**：下载仓库压缩包或 `git clone` 后，直接用浏览器双击打开 `index.html`（无需启动后端服务器；按 `/` 可直接聚焦搜索框，支持按编号、技法名、别名、场景检索）。
 2. **直接取带注释成品图**：进入 `简体注释图/` 按编号与名称获取对应 PNG。
 3. **复用生成参数**：`无注释原图/` 中单镜头 PNG 均保留原始内嵌元数据，可直接拖入 NovelAI 读取参数；多镜头拼版案例可在网页卡片的「提示词」视图中按镜头切换并复制原词。
+4. **学习分镜技巧**　[打开手册全文](docs/README.md)，先看对比图，再用自己的草稿试排。图册的「调优方案」可以逐版试读，点「读技法手册」直达对应章节。
 
 ---
 
@@ -310,11 +498,17 @@ python tools/annotate.py --catalog catalog.json --update-size <new-case-id>
 # 3. 校验并写回 index.html（Fork 后若使用其他模型或手绘，可追加 --allow-custom-source）
 python tools/catalog.py import catalog.json
 
-# 4. 全量离线校验（核对目录、尺寸、注释图逐像素一致性、PNG 元数据与拼版重建）
+# 4. 校验成图、注释、目录及随附的拼版源图
 python tools/validate.py
+
+# 有本机源图备份时，可额外重建调优案例，传入包含“制作用源图”的备份目录
+# python tools/validate.py --source-root "备份目录"
 
 # 5. 同步更新本 README 图鉴（加 --expand-all 可生成全展开版本）
 python tools/build_readme.py
+
+# 6. 修改 docs/README.md 后，重建离线图文版
+python tools/build_notes.py
 ```
 
 ---

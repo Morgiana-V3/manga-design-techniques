@@ -1,0 +1,94 @@
+/* 对页的分屏和遮挡只用于屏幕，打印始终使用未遮挡的 A、B 原图。 */
+.proof-tools,.proof-desk,.mask-note{display:none}
+@media screen{
+ .spreads{overflow-anchor:none}
+ .spread h2 .regular{text-wrap:balance}
+ .spreads .top,.spreads .book{width:min(100%,1340px)}
+ .spreads .book{grid-template-columns:244px minmax(0,1fr);column-gap:clamp(25px,3.7vw,60px)}
+ .spreads .text>p,.spreads .text>.lesson,.spreads .text>ol,.spreads .text>blockquote,.spreads .text>h3{max-width: 50rem}
+ .spread .has-proof .sheet,.zoom .proof-zoom>img{display:none}
+ .proof-desk{display:flex;align-items:stretch;width:100%;position:relative;isolation:isolate;background:white;color:var(--ink)}
+ .proof-desk.stack{flex-direction:column}
+ .proof-window{position:relative;isolation:isolate;overflow:hidden;flex:1 1 0%;min-width:0;min-height:0}
+ .proof-window[hidden]{display:none}
+ .proof-window img,.zoom .proof-window img{position:absolute;display:block;top:0;left:0;max-width:none;max-height:none;height:auto;margin:0}
+ .proof-desk[data-side="1"] .proof-window::before{content:attr(data-version);position:absolute;z-index:1;top:1.48%;left:3.3%;font:700 clamp(10px,1.4vw,16px)/1.4 Consolas,monospace;color:#38352f}
+ .proof-blind{display:block;position:absolute;inset:5.2% auto 3% 50%;width:var(--strip,0%);transform:translateX(-50%);background:linear-gradient(90deg,#ddd9d1,#bcb8ae 47%,#8a877e 50%,#bcb8ae 53%,#ddd9d1);pointer-events:none}
+ .proof-desk[data-side="1"] .proof-blind{left:0;transform:none;background:linear-gradient(90deg,#8a877e,#ddd9d1)}
+ .proof-desk[data-side="2"] .proof-blind{left:auto;right:0;transform:none;background:linear-gradient(90deg,#ddd9d1,#8a877e)}
+ .proof-tools,.binder,.choices{display:flex;align-items:center}
+ .proof-tools{justify-content:space-between;gap:9px;flex-wrap:wrap;font:550 13px/1.55 var(--sans);letter-spacing:0}
+ .proof-tools{margin-bottom:12px}
+ .choices{background:#f3f0e7;border:1px solid #cecabf;border-radius:5px;gap:2px;padding:2px}
+ .choices button,.binder button{font-weight:580;padding:4px 12px;border-radius:3px;min-height:29px;white-space:nowrap}
+ .choices button[aria-pressed=true]{background:#36362d;color:#fff}
+ .choices button:hover:not([aria-pressed=true]),.binder button:hover{background:#e9e5d9;color:#171712}
+ .binder{gap:9px;color:var(--dim)}
+ .binder button{padding-inline:8px;border:1px solid #d6cebb;background:white;color:#4f4b41}
+ .binder button[aria-pressed=true]{background:#ffedb7;color:#4b3913;border-color:#c9ab55}
+ .binder input{width:clamp(82px,10vw,162px);margin:0;accent-color:var(--accent);cursor:ew-resize}
+ .proof-value{font:600 13px/1 Consolas,monospace;width:4.3ch;color:#514d45;text-align:right}
+ .mask-note{display:block;font:500 12px/1.6 var(--sans);color:#696355;letter-spacing:0;margin:-4px 0 6px}
+ .spread .bar{gap:12px;flex-wrap:wrap;justify-content:flex-start}
+ .spread .enlarge{margin-left:auto}
+ .spread .bar .save-sheet{white-space:nowrap;font-weight:550;text-decoration:underline;text-underline-offset:4px}
+ .spread .bar button{white-space:nowrap}
+ .spread .view.has-proof{outline:1px solid #dedacf;box-shadow:0 4px 13px #4c413407}
+ .spread .view.has-proof:hover,.spread .view.has-proof:focus-visible{outline:2px solid #a69772}
+ .spread .text .credits{line-height:1.9}
+}
+@media screen and (max-width:920px){
+ .spreads .book{max-width:845px}
+}
+@media screen and (max-width:720px){
+ .proof-tools{font-size:12px;gap:5px}
+ .spread .bar,.trial-on .spread .bar{gap:6px;font-size:12px}
+ .spread .bar button,.trial-on .spread .bar button{padding-inline:8px}
+ .spread .bar .enlarge{padding-inline:4px}
+ .proof-tools .choices button,.binder button{padding-inline:8px}
+ .proof-tools .binder{gap:5px}
+ .binder input{width:70px}
+ .manual .actions{gap:9px}
+}
+@media screen and (max-width:400px){
+ .spread .bar button,.trial-on .spread .bar button{padding-inline:7px}
+ .spread .bar .enlarge svg{display:none}
+ .proof-tools .choices button,.binder button{padding-inline:6px}
+ .binder input{width:55px}
+ .proof-tools .binder{gap:3px}
+ .proof-value{font-size:11px}
+ .spread .bar .reveal{padding-inline:6px!important}
+ .manual .brand svg{display:none}
+}
+@media screen and (max-width:359px){
+ .spread .bar .save-sheet{margin-left:auto}
+ .spreads .brand svg,.manual .actions a[href="../index.html#dialogue-angles"]{display:none}
+}
+@media print{
+ .save-sheet{display:none}
+ .spread figure img{max-height:72mm}
+ .spread .credits{line-height:1.52}
+}
+
+/* 独立专题按横向纸张打印，整本手册沿用竖向规格。 */
+@page facing{size:A4 landscape;margin:0}
+@media print{
+ html:has(body.spreads),body.spreads{width:297mm;page:facing}
+ .spreads section,.spreads section+section{page:facing;width:297mm;height:209.5mm;padding:7.5mm 12mm 6.8mm}
+ .spreads .running,.spreads .folio{font-size:8pt;line-height:1.2}
+ .spreads .running{padding-bottom:1.6mm}
+ .spreads .folio{padding-top:1.3mm}
+ .spreads h2{margin:2.3mm 0 2mm;font-size:17pt;line-height:1.22}
+ .spreads .spread .text{font-size:10.2pt;line-height:1.53}
+ .spreads .spread .lesson{columns:2;column-gap:10mm;column-rule:1px solid #ddd7cc}
+ .spreads .spread .lesson p:first-child{font-size:10.4pt;line-height:1.54}
+ .spreads .spread .lesson h3{margin:2mm 0 1.5mm;font-size:11.6pt;break-after:avoid}
+ .spreads .spread .lesson p,.spreads .spread .lesson ol{margin:0 0 2mm}
+ .spreads .spread .lesson li+li{margin-top:.9mm}
+ .spreads .spread .lesson li,.spreads .spread .lesson p{break-inside:avoid}
+ .spreads .spread .lesson blockquote{padding:1.4mm 2.5mm;margin:2mm 0;break-inside:avoid}
+ .spreads .spread .lesson blockquote p{margin:0;font-size:10pt;line-height:1.5}
+ .spreads .spread .lesson .credits{font-size:8.3pt;line-height:1.5;padding:1.45mm 0 0;margin:1.8mm 0 0;break-inside:avoid}
+ .spreads .spread figure{margin-bottom:2.5mm}
+ .spreads .spread figure .sheet img{max-height:96mm}
+}

@@ -1,2 +1,4 @@
 # Python >= 3.9
 Pillow>=10.0.0
+# tools/build_notes.py
+markdown-it-py>=3.0.0

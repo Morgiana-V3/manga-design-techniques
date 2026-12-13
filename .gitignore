@@ -20,3 +20,21 @@ Thumbs.db
 desktop.ini
 .vscode/
 .idea/
+
+# 调优案例的原生分镜及植字层存放于本机备份，防止误加入仓库
+/制作用源图/action-outcome/
+/制作用源图/character-knowledge/
+/制作用源图/dialogue-angles/
+/制作用源图/reaction-first/
+/制作用源图/script-contrast/
+/制作用源图/script-depth/
+/制作用源图/script-goal/
+/制作用源图/script-misread/
+/制作用源图/shared-space/
+/制作用源图/sound-overlap/
+/制作用源图/spread-binding/
+/制作用源图/spread-emphasis/
+/制作用源图/spread-handoff/
+/制作用源图/spread-separation/
+/制作用源图/time-trace/
+/制作用源图/turn-back/
